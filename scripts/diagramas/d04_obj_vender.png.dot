@@ -1,0 +1,17 @@
+digraph OBJ {
+graph [fontname="DejaVu Sans", bgcolor="white", pad=0.35, nodesep=0.45, ranksep=1.0]
+node [fontname="DejaVu Sans"]
+edge [fontname="DejaVu Sans", color="#64748B", penwidth=1.25]
+  o1 [shape=plaintext, label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="11"><U>carlos : Vendedor</U></FONT></TD></TR></TABLE>>]
+  o2 [shape=plaintext, label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="11"><U>smartphone : Producto</U></FONT><BR/><FONT POINT-SIZE="9">sku = "DH-001"<BR/>precioVenta = R$ 1299,00<BR/>existencia = 29</FONT></TD></TR></TABLE>>]
+  o3 [shape=plaintext, label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="11"><U>maria : Cliente</U></FONT><BR/><FONT POINT-SIZE="9">tipo = PESSOA_NATURAL</FONT></TD></TR></TABLE>>]
+  o4 [shape=plaintext, label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="11"><U>notaDH001 : NotaDeVenta</U></FONT><BR/><FONT POINT-SIZE="9">total = R$ 1299,00<BR/>formaPago = EFECTIVO</FONT></TD></TR></TABLE>>]
+  o5 [shape=plaintext, label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="11"><U>kardexAccesorios : RegistroStock</U></FONT><BR/><FONT POINT-SIZE="9">cantidad = -1<BR/>motivo = "Venta DH-000001"</FONT></TD></TR></TABLE>>]
+  o1 -> o4 [label="  registra  ", fontsize=10, fontcolor="#243447"]
+  o4 -> o2 [label="  contiene  ", fontsize=10, fontcolor="#243447"]
+  o4 -> o3 [label="  emitida a  ", fontsize=10, fontcolor="#243447"]
+  o1 -> o5 [label="  actualiza  ", fontsize=10, fontcolor="#243447"]
+  o2 -> o5 [label="  descontado en  ", fontsize=10, fontcolor="#243447"]
+  { rank=same; o1; o4 }
+  { rank=same; o2; o3 }
+}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>DHRICO SalesPro — Modelo de negocio</title>
+<link rel="stylesheet" href="global.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+  .slide { padding: 54px 60px 52px; display: grid; grid-template-columns: 1.08fr 1fr; gap: 30px; }
+  .sec-title { font-family: var(--font-heading); font-weight: 900; font-size: 30px; color: var(--primary); line-height: 1.1; }
+  .sec-sub { font-family: var(--font-body); font-weight: 600; font-size: 15px; color: var(--green-2); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .blk { margin-top: 14px; }
+  .blk-lbl {
+    font-size: 12px; font-weight: 800; letter-spacing: 0.1em;
+    color: var(--primary); text-transform: uppercase; margin-bottom: 6px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .blk-lbl .material-icons { font-size: 16px; color: var(--green); }
+  .mini-card { background: var(--bg-card); border-radius: var(--r-sm); padding: 10px 14px; box-shadow: var(--shadow-soft); }
+  .actors-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .actors-tbl td { padding: 7px 4px; border-bottom: 1px solid var(--line); }
+  .actors-tbl td:first-child { font-weight: 700; color: var(--primary); width: 30%; }
+  .actors-tbl tr:last-child td { border-bottom: none; }
+  .role-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .role-pill {
+    padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    background: rgba(0,39,118,0.10); color: var(--primary); letter-spacing: 0.04em;
+  }
+  .role-pill.admin { background: rgba(0,151,57,0.14); color: var(--green-2); }
+  .role-note { font-size: 13px; color: var(--ink-2); line-height: 1.4; font-style: italic; }
+  .rules-card .txt { font-size: 14px; color: var(--ink); line-height: 1.5; }
+  .img-card { background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow-card); padding: 10px; align-self: start; margin-top: 36px; }
+  .img-card img { width: 100%; max-height: 520px; object-fit: contain; border-radius: 6px; }
+  .cap { font-size: 12px; color: var(--muted); margin-top: 8px; text-align: center; font-style: italic; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="top-band"></div>
+
+  <div>
+    <h1 class="sec-title">2 · Modelo de negocio</h1>
+    <div class="sec-sub">Procesos, actores y reglas del negocio</div>
+
+    <div class="blk">
+      <div class="blk-lbl"><span class="material-icons">groups</span>Actores del negocio</div>
+      <div class="mini-card">
+        <table class="actors-tbl">
+          <tr><td>Cliente</td><td>inicia la venta</td></tr>
+          <tr><td>Proveedor</td><td>suministra la mercancía</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="blk-lbl"><span class="material-icons">badge</span>Trabajadores del negocio</div>
+      <div class="mini-card">
+        <div class="role-row">
+          <span class="role-pill">VENDEDOR</span>
+          <span class="role-pill">ALMACENISTA</span>
+          <span class="role-pill">CONTADOR</span>
+          <span class="role-pill admin">ADMINISTRADOR</span>
+          <span class="role-pill admin">SUPER_ADMIN</span>
+        </div>
+        <div class="role-note">Jerarquía: SUPER_ADMIN hereda de ADMIN; Contador, Vendedor y Almacenista son roles especializados no comparables.</div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="blk-lbl"><span class="material-icons">rule</span>Reglas del negocio</div>
+      <div class="card-accent rules-card" style="padding: 10px 14px;">
+        <div class="txt">
+          12 reglas identificadas (RN1–RN12), entre ellas: correlativo único de factura (RN1), unicidad de SKU y código de barras (RN2), bloqueo de stock negativo (RN5), límite de descuento por vendedor (RN6), anulación con restauración de stock (RN7) y auditoría de toda operación (RN8).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="img-card">
+      <img src="assets/d01_cun.png" alt="Diagrama de casos de uso del negocio">
+      <div class="cap">Fig. 1 — Diagrama de Casos de Uso del Negocio (8 CUN)</div>
+    </div>
+  </div>
+
+  <div class="page-mark">05 / 18</div>
+  <div class="deck-mark">DHRICO SalesPro · Defensa</div>
+</div>
+
+<aside data-notes class="hidden">
+  <ul>
+    <li>Presentar los actores externos: Cliente inicia la venta y Proveedor suministra la mercancía.</li>
+    <li>Listar los 5 trabajadores del negocio y explicar la jerarquía con SUPER_ADMIN.</li>
+    <li>Resaltar las 12 reglas del negocio, citando RN1, RN2, RN5, RN6, RN7 y RN8.</li>
+    <li>Mostrar el diagrama CUN con los 8 casos de uso del negocio.</li>
+    <li>Enlazar las reglas con la auditoría y la unicidad de factura y barcode.</li>
+  </ul>
+</aside>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>DHRICO SalesPro — Contexto y problema</title>
+<link rel="stylesheet" href="global.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+  .slide { padding: 60px 64px 56px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 38px; }
+  .sec-title { font-family: var(--font-heading); font-weight: 900; font-size: 32px; color: var(--primary); line-height: 1.1; }
+  .sec-sub { font-family: var(--font-body); font-weight: 600; font-size: 16px; color: var(--green-2); margin-top: 6px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .body-p { font-size: 15.5px; color: var(--ink); line-height: 1.55; margin-top: 16px; }
+  .impact-row { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .impact-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 14px; border-radius: 999px;
+    background: rgba(254,221,0,0.20); color: #8a6b00;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.04em;
+  }
+  .impact-pill .material-icons { font-size: 16px; }
+  .img-card {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--r-md);
+    box-shadow: var(--shadow-card); padding: 10px; display: flex; flex-direction: column;
+    align-self: start; margin-top: 10px;
+  }
+  .img-card img { width: 100%; max-height: 470px; object-fit: contain; border-radius: 6px; }
+  .cap { font-size: 12px; color: var(--muted); margin-top: 8px; text-align: center; font-style: italic; }
+  .problem-card { margin-top: 16px; }
+  .problem-card .lbl {
+    font-size: 12px; font-weight: 800; letter-spacing: 0.12em;
+    color: var(--green-2); text-transform: uppercase; margin-bottom: 6px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .problem-card .lbl .material-icons { font-size: 16px; }
+  .problem-card .txt { font-size: 15px; color: var(--ink); line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="top-band"></div>
+
+  <div>
+    <h1 class="sec-title">1 · Contexto y problema</h1>
+    <div class="sec-sub">Comercio minorista con operación multisucursal</div>
+
+    <p class="body-p">
+      DHRICO I &amp; E (CNPJ 12.345.678/0001-90) es una empresa brasileña de importación y exportación con una matriz en São Paulo y una filial en Río de Janeiro. Comercializa electrónica, accesorios, artículos del hogar y herramientas en moneda real (R$).
+    </p>
+
+    <div class="card-accent problem-card">
+      <div class="lbl"><span class="material-icons">report_problem</span> Problema</div>
+      <div class="txt">
+        La gestión se realizaba de forma manual y dispersa — registros de stock por sucursal, facturación en papel sin correlativo, descuentos sin límite verificable y sin auditoría de operaciones.
+      </div>
+    </div>
+
+    <div class="impact-row">
+      <span class="impact-pill"><span class="material-icons">error</span>errores de stock</span>
+      <span class="impact-pill"><span class="material-icons">receipt_long</span>facturas heterogéneas</span>
+      <span class="impact-pill"><span class="material-icons">visibility_off</span>sin trazabilidad</span>
+    </div>
+  </div>
+
+  <div>
+    <div class="img-card">
+      <img src="assets/01-login.png" alt="Pantalla de entrada de DHRICO SalesPro">
+      <div class="cap">Pantalla de entrada de DHRICO SalesPro</div>
+    </div>
+  </div>
+
+  <div class="page-mark">03 / 18</div>
+  <div class="deck-mark">DHRICO SalesPro · Defensa</div>
+</div>
+
+<aside data-notes class="hidden">
+  <ul>
+    <li>Presentar a DHRICO I &amp; E: importadora/exportadora brasileña con matriz y filial.</li>
+    <li>Resaltar el CNPJ y el catálogo: electrónica, hogar, herramientas en reales.</li>
+    <li>Describir el problema: gestión manual, facturación en papel, descuentos sin control.</li>
+    <li>Enfatizar la falta de auditoría y trazabilidad de las operaciones.</li>
+    <li>Conectar el problema con la necesidad de un sistema web multiusuario.</li>
+  </ul>
+</aside>
+</body>
+</html>

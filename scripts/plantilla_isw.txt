@@ -1,0 +1,427 @@
+[titulos] Universidad de Camagüey “Ignacio Agramonte Loynaz”
+[titulos] Facultad de Informática y Ciencias Exactas
+[titulos] PLANTILLA PARA LA ELABORACIÓN DEL INFORME DEL TRABAJO DE CURSO DE INGENIERÍA DE SOFTWARE
+[titulos] Autor
+[titulos] MSc. Guillermo Báez Ramos
+[titulos] Curso	2024
+[Normal] Tabla de contenido
+[toc 1] Introducción	4
+[toc 1] Capítulo 1.	Modelo de negocio	5
+[toc 2] 1.1	Descripción detallada del negocio	5
+[toc 2] 1.2	Reglas del negocio	5
+[toc 3] 1.2.1	<Primera regla del negocio>	6
+[toc 3] 1.2.2	<Segunda regla del negocio>	6
+[toc 2] 1.3	Actores del negocio	6
+[toc 2] 1.4	Trabajadores del negocio	6
+[toc 2] 1.5	Diagrama de Casos de Uso del Negocio	6
+[toc 2] 1.6	Casos de Uso del Negocio	7
+[toc 3] 1.6.1	CUN <Nombre del primer caso de uso>	7
+[toc 3] 1.6.1.1	Descripción literal del CUN <Nombre del caso de uso>	7
+[toc 3] 1.6.1.2	Diagrama de actividades del CUN <Nombre del caso de uso>	8
+[toc 3] 1.6.1.3	Diagrama de objetos del CUN <Nombre del caso de uso>	8
+[toc 3] 1.6.2	CUN <Nombre del Segundo caso de uso >	8
+[toc 3] 1.6.2.1	<Descripción literal del CUN <Nombre del caso de uso>	8
+[toc 3] 1.6.2.2	<Diagrama de actividades del CUN <Nombre del caso de uso>	9
+[toc 3] 1.6.2.3	<Diagrama de objetos del CUN <Nombre del caso de uso>	9
+[toc 1] Capítulo 2.	Propuesta de solución	10
+[toc 2] 2.1	Visión del producto.	10
+[toc 2] 2.2	Definición del producto	10
+[toc 3] 2.2.1	Definición de los usuarios del sistema	10
+[toc 3] 2.2.2	Requisitos funcionales	11
+[toc 3] 2.2.3	Requisitos no funcionales	11
+[toc 3] 2.2.4	Diagrama de Casos de Uso del sistema	14
+[toc 3] 2.2.5	Descripción de los casos de uso del sistema	14
+[toc 3] 2.2.6	Diagrama de paquetes del sistema	16
+[toc 2] 2.3	Análisis y diseño del sistema	16
+[toc 3] 2.3.1	Realizaciones de los Casos de Usos del sistema	16
+[toc 3] 2.3.2	Descripción de la arquitectura	17
+[toc 3] 2.3.3	Realizaciones de los Casos de Usos del Diseño	17
+[toc 3] 2.3.4	Definición del Modelo de Datos	18
+[toc 2] 2.4	Implementación del sistema	18
+[toc 3] 2.4.1	Despliegue del sistema	18
+[toc 3] 2.4.2	Diagrama de componentes	19
+[toc 1] Capítulo 3.	Validación de la propuesta	19
+[toc 2] 3.1	Análisis de Factibilidad	19
+[toc 2] 3.2	Planificación temporal y seguimiento del proyecto	19
+[toc 2] 3.3	Prototipo del Sistema	20
+[toc 3] 3.3.1	Forma general y principios de la protección y seguridad	20
+[toc 3] 3.3.2	Forma general del tratamiento de errores.	21
+[toc 2] 3.4	Diseño y resultado de la Estrategia de Pruebas	21
+[toc 3] 3.4.1	Estrategia de prueba	21
+[toc 3] 3.4.2	Resultados de las pruebas	21
+[toc 1] Conclusiones	22
+[toc 1] Recomendaciones	22
+[toc 1] Bibliografía	22
+[toc 1] Glosario de términos y siglas	22
+[toc 1] Anexos	23
+[Heading 1] Introducción
+[Normal] Sirve como presentación del trabajo y orienta al lector sobre los aspectos fundamentales de éste. Se explica con absoluta claridad, de forma corrida y en no más de 5 páginas, los siguientes aspectos:
+[List Paragraph] Situación problemática. (más, menos un tercio (⅓) de la introducción). Incluye:
+[List Paragraph] En qué consiste el trabajo, descripción de la empresa o la entidad para la que se desarrolla el proyecto. Descripción de la problemática a resolver y cuáles son sus antecedentes.
+[List Paragraph] Cuál es la actualidad e importancia del trabajo desde los puntos de vista científico, tecnológico, técnico, económico, social y político; incluidos los intereses de la defensa del país (en caso de poseerlo), así como cualquier otro aspecto relevante que desee destacar.
+[List Paragraph] Problema a resolver.
+[List Paragraph] Objetivo general.
+[List Paragraph] Objetivos específicos (opcional).
+[List Paragraph] Tareas investigativas.
+[List Paragraph] Añadir una breve descripción de estructura del documento
+[Normal] En la actividad profesional, un documento de esta naturaleza persigue el objetivo de comunicar a su organización y a la comunidad de profesionales de su campo los resultados obtenidos de un trabajo o de la solución de un problema científico, tecnológico o técnico. Por esta razón, al escribir un documento científico-técnico se deben seguir los principios siguientes:
+[List Paragraph] Exponer el contenido con claridad, exactitud, de forma directa y concisa, usando con elegancia el lenguaje técnico propio de la profesión y las normas de redacción de documentos de carácter científico-técnicos.
+[List Paragraph] Estructurar el contenido siguiendo una secuencia lógica.
+[List Paragraph] Hacer referencia explícita a los autores del conocimiento utilizado y publicado en las fuentes bibliográficas consultadas (libros, artículos, ponencias, tesis, sitios en redes de computadoras, etc.). No hacerlo constituye un plagio, lo cual, además de violar las normas éticas, es sancionado por las leyes nacionales e internacionales.
+[Heading 1] Modelo de negocio
+[Heading 2] Descripción detallada del negocio
+[Normal] Descripción detallada de cada uno de los Procesos del negocio que se van a informatizar (Participantes, productos, pasos para elaborarlo. Es explicar cómo se realizan estos procesos en la empresa o entidad cliente)
+[Heading 2] Reglas del negocio
+[Normal] «Describen políticas que deben cumplirse o condiciones que deben satisfacerse, por lo que regulan algún aspecto del negocio. El proceso de especificación implica que hay que “identificarlas” dentro del negocio, “evaluar” si son relevantes dentro del campo de acción que se está modelando e “implementarlas” en la propuesta de solución.»
+[List Paragraph] Reglas de estructura:
+[List Paragraph] Término: Conceptos en el contexto del negocio.
+[List Paragraph] Ejemplo: Estudiante, Libro
+[List Paragraph] Modelo de datos: Controla que la información básica almacenada para cada atributo o propiedad de un concepto sea válida.
+[List Paragraph] Ejemplo: La cantidad de libros de un mismo título es mayor que cero.
+[List Paragraph] Relación: Controla las relaciones entre los datos.
+[List Paragraph] Ejemplo: El estudiante solicita un libro. A la asociación entre el libro y el estudiante se le denomina Préstamo.
+[List Paragraph] Reglas de derivación:
+[List Paragraph] Inferencia: Especifican que un hecho es cierto por inferencia.
+[List Paragraph] Ejemplo: Un estudiante que debe un préstamo de un libro se convierte en un estudiante moroso.
+[List Paragraph] Cálculo: Controla la obtención de información que se puede calcular a partir de la ya existente.
+[List Paragraph] Ejemplo: La cantidad de libros que un estudiante tiene en préstamo es la suma de los préstamos en los que está involucrado.
+[List Paragraph] Reglas de acción:
+[List Paragraph] Flujo: Determinan y limitan cómo fluye la información a través de un sistema.
+[List Paragraph] Ejemplo: Un estudiante solicita un libro en préstamo en una biblioteca, el personal que lo atiende verifica si es un estudiante moroso. En caso negativo, el personal procede a registrar el préstamo y le entrega el libro. Si no es posible, se le informa y recoge el libro para colocarlo en su estante.
+[List Paragraph] Reglas de acción:
+[List Paragraph] Restricciones de operaciones: Especifican condiciones que deben ser ciertas para asegurarse que una operación se ejecute correctamente.
+[List Paragraph] Ejemplo: A un estudiante no se le puede prestar otro libro si está clasificado como moroso.
+[List Paragraph] Estímulo y respuesta: Restringen el comportamiento especificando cuándo y qué condiciones deben cumplirse para que una operación de respuesta sea inmediatamente ejecutada.
+[List Paragraph] Ejemplo: Si se ha llegado a la fecha en que un estudiante debe entregar un libro y no lo ha hecho, se procede a enviarle un e-mail.
+[Heading 3] <Primera regla del negocio>
+[Normal] [Opcional. Descripción o explicación de la regla de negocio]
+[Heading 3] <Segunda regla del negocio>
+[Heading 2] Actores del negocio
+[Normal] [Se especifican todos los actores del negocio y se le asocia una descripción simple de cada uno de ellos]
+=== TABLE ===
+Actor | Descripción
+[actores del negocio] | [breve descripción]
+=== END TABLE ===
+[Heading 2] Trabajadores del negocio
+[Normal] [Se especifican todos los trabajadores del negocio y se le asocia una descripción simple de cada uno de ellos]
+=== TABLE ===
+Trabajador | Descripción
+[trabajador del negocio] | [breve descripción]
+=== END TABLE ===
+[Heading 2] Diagrama de Casos de Uso del Negocio
+[Normal] [Insertar una captura del Diagrama de Casos de Uso del Negocio elaborado con la herramienta CASE correspondiente]
+[Heading 2] Casos de Uso del Negocio
+[Normal] [Descripción literal del caso de uso del negocio y Diagrama de actividades de cada uno de los CUN identificados]
+[Heading 3] CUN <Nombre del primer caso de uso>
+[Heading 3] Descripción literal del CUN <Nombre del caso de uso>
+=== TABLE ===
+Caso de uso del negocio | <Nombre del caso de uso>
+Actores | <Actores del negocio que interactúan con el caso de uso>
+Resumen | <Explicar cuándo y cómo se inicia el caso de uso. Describir brevemente el proceso y cuáles son sus resultados>
+Casos de uso asociados | <En el caso de tener algún caso de uso asociado a este especificar el nombre y tipo de asociación>
+Acción del actor | Respuesta del proceso de negocio
+<1. Numerar y describir las acciones que realiza el actor.> | <2. Numerar y describir el procesamiento que se realiza en el caso de uso como respuesta a la acción del actor.>
+Otras secciones | <Descripción de flujos alternativos al procesamiento básico detallado anteriormente.>
+Mejoras propuestas | <Describir las mejoras que se pueden introducir en el procesamiento del caso de uso una vez que se tenga el sistema informático. Si se pretende modificar prácticamente todo el procesamiento actual se debe mostrar un diagrama de actividades del proceso mejorado>
+=== END TABLE ===
+[Heading 3] Diagrama de actividades del CUN <Nombre del caso de uso>
+[Body Text] [Insertar una captura del Diagrama de actividades del Casos de Uso del Negocio elaborado con la herramienta CASE correspondiente]
+[Heading 3] Diagrama de objetos del CUN <Nombre del caso de uso>
+[Body Text] [Insertar una captura del Diagrama de objetos del Casos de Uso del Negocio elaborado con la herramienta CASE correspondiente]
+[Heading 3] CUN <Nombre del Segundo caso de uso >
+[Heading 3] <Descripción literal del CUN <Nombre del caso de uso>
+=== TABLE ===
+Caso de uso del negocio | <Nombre del caso de uso>
+Actores | <Actores del negocio que interactúan con el caso de uso>
+Resumen | <Explicar cuándo y cómo se inicia el caso de uso. Describir brevemente el proceso y cuáles son sus resultados>
+Casos de uso asociados | <En el caso de tener algún caso de uso asociado a este especificar el nombre y tipo de asociación>
+Acción del actor | Respuesta del proceso de negocio
+<1. Numerar y describir las acciones que realiza el actor.> | <2. Numerar y describir el procesamiento que se realiza en el caso de uso como respuesta a la acción del actor.>
+Otras secciones | <Descripción de flujos alternativos al procesamiento básico detallado anteriormente.>
+Mejoras propuestas | <Describir las mejoras que se pueden introducir en el procesamiento del caso de uso una vez que se tenga el sistema informático. Si se pretende modificar prácticamente todo el procesamiento actual se debe mostrar un diagrama de actividades del proceso mejorado>
+=== END TABLE ===
+[Heading 3] <Diagrama de actividades del CUN <Nombre del caso de uso>
+[Body Text] [Insertar una captura del Diagrama de actividades del Casos de Uso del Negocio elaborado con la herramienta CASE correspondiente]
+[Heading 3] <Diagrama de objetos del CUN <Nombre del caso de uso>
+[Body Text] [Insertar una captura del Diagrama de objetos del Casos de Uso del Negocio elaborado con la herramienta CASE correspondiente]
+[Heading 1] Propuesta de solución
+[Heading 2] Visión del producto.
+[Normal] Descripción general de la propuesta de sistema de, al menos, una cuartilla donde se defina el tipo de solución a desarrollar, el alcance de la investigación y la complejidad del sistema a realizar. Debe quedar explícito qué objetivos, características, capacidades, funcionalidades distintivas, cómo debe funcionar el producto, sus perspectivas futuras y posibilidad de integración con otros módulos y/o sistemas.
+[Normal] Para ello, se puede responder en forma de párrafo los siguientes aspectos:
+[List Paragraph] Clientes u usuarios potenciales del producto
+[List Paragraph] Necesidades del cliente que generan la necesidad del producto.
+[List Paragraph] Nombre del producto.
+[List Paragraph] Tipo de producto y caracterización (Aplicación web de gestión, APK, …)
+[List Paragraph] Factores distintivos: (Aquí tienen que describir la estructura, módulos y componentes del proyecto; tecnología empleada, etc. Mencionar y argumentar todo lo que ilustre el tamaño y la complejidad del proyecto).
+[List Paragraph] Principales beneficios que obtendrá el cliente con el producto y características o funcionalidades del producto que lo soportan.
+[List Paragraph] Perspectivas de este producto relativo a otros módulos, productos y/o sistemas. (Si el producto es un componente de un gran sistema, o que interactúa con otros sistemas, entonces describir cómo estos sistemas interactúan. Mencionar las interfaces relevantes entre los sistemas que se puedan identificar.
+[Normal] En esta sección se deberá especificar también el alcance de la investigación. Debe quedar explícito qué objetivos, características y funcionalidades se persiguen con el desarrollo del mismo.
+[Heading 2] Definición del producto
+[Heading 3] Definición de los usuarios del sistema
+[Normal] Listado de los usuarios, tipos de usuarios o roles que trabajarán con el sistema, con su respectiva descripción y justificación. Se debe establecer una jerarquía entre ellos para determinar posteriormente las funcionalidades que cada uno podrá ejecutar en el sistema.
+[Heading 3] Requisitos funcionales
+[Normal] [En esta sección se deberán especificar y numerar los requisitos funcionales que se desarrollaron en el proyecto.]
+[List Paragraph] Autenticar usuario
+[List Paragraph] Actualizar perfil de usuario
+[List Paragraph] Gestionar usuario
+[List Paragraph] Listar usuarios
+[List Paragraph] Gestionar roles de un usuario determinado
+[List Paragraph] Gestionar permisos de un usuario determinado
+[List Paragraph] Eliminar usuarios
+[List Paragraph] Gestionar …
+[List Paragraph] …
+[Heading 3] Requisitos no funcionales
+[Normal] [En esta sección se deberán especificar y numerar los requisitos no funcionales que se desarrollan en el proyecto. Incluir en esta sección una descripción de los requerimientos y objetivos del software que tienen un impacto significativo en la arquitectura.
+[List Paragraph] Usabilidad
+[Esta sección incluye todos los requisitos que afectan la usabilidad. Ejemplos:
+[List Paragraph] Especificar el tiempo de entrenamiento requerido para que usuarios normales y avanzados sean productivos operando el sistema.
+[List Paragraph] Especificar requisitos acordes con estándares de usabilidad establecidos]
+[List Paragraph] RNF 1: < Requisito de Usabilidad 1..n>
+[Descripción del requisito]
+[List Paragraph] Fiabilidad
+[En esta sección se especifican los requisitos relacionados con la Fiabilidad. Ejemplos:
+[List Paragraph] Disponibilidad – especificar porciento de tiempo disponible (xx.xx%), horas de uso, acceso para mantenimiento, modo de funcionamiento degradado etc.
+[List Paragraph] Tiempo medio entre fallos – usualmente se especifica en horas pero puede también especificarse en términos de días, meses o años.
+[List Paragraph] Tiempo medio de reparación – ¿Cuánto tiempo está permitido que el sistema quede fuera de operación luego de haber fallado?
+[List Paragraph] Exactitud – especificar la precisión y exactitud requerida en las salidas del sistema.
+[List Paragraph] Máximo de errores – usualmente es expresado en términos de errores/MLC (miles de líneas de código) o errores/puntos de función.
+[List Paragraph] Errores – categorizar los errores en términos de menores, significativos y críticos: los requisitos deben definir qué se entiende por error crítico (ej. Pérdida total de los datos o inhabilitadas para el uso ciertas partes del funcionamiento del sistema).]
+[List Paragraph] RNF #: < Requisito de Fiabilidad 1..n> 
+[Descripción del requisito]
+[List Paragraph] Eficiencia
+[Deben perfilarse en esta sección las características de la eficiencia del sistema. Incluir los tiempos de respuesta específicos. Donde sea aplicable, hacer referencia a los Casos de Uso por el nombre.
+[List Paragraph] Tiempo de respuesta por transacción (promedio, máximo).
+[List Paragraph] Rendimiento (ej. transacciones por segundo, cantidad de datos que pueden ser transferidos en un segundo).
+[List Paragraph] Capacidad (ej. número de clientes o transacciones que el sistema puede alojar).
+[List Paragraph] Modos de degradación (cual es el modo de operación aceptable cuando el sistema de alguna forma ha sido degradado).
+[List Paragraph] Utilización de recursos (memoria, disco, comunicaciones, etc.]
+[List Paragraph] RNF #< Requisito de Eficiencia 1..n> 
+[Descripción del requisito]
+[List Paragraph] Soporte 
+[Esta sección indica cualquier requisito que refuerce el soporte o mantenimiento del sistema a construir, incluyendo normas de codificación, convenciones para nombrado, bibliotecas de clase, el acceso y utilidades de mantenimiento.]
+[List Paragraph] RNF #< Requisito de Soporte 1..n> 
+[Descripción del requisito]
+[List Paragraph] Restricciones de diseño
+[Esta sección debe indicar cualquier restricción de diseño en el sistema a construir. Las restricciones representan decisiones de diseño que se han tomado y a las cuales es necesario adherirse.  (Ej. lenguajes de programación, sistemas gestores de bases de datos a emplear, requisitos de proceso de software, el uso prescrito de herramientas de desarrollo, restricciones de arquitectura, diseño, componentes comprados, las bibliotecas de la clase, software, hardware, etc.]
+[List Paragraph] RNF #< Restricciones de diseño 1..n>
+[Descripción del requisito]
+[List Paragraph] Requisitos para la documentación de usuarios en línea y ayuda del sistema. 
+[Describe los requisitos para la documentación de usuarios en línea, la ayuda del sistema, ayuda relacionada con avisos, etc.].
+[List Paragraph] RNF #< Requisitos para la documentación 1..n>
+[Descripción del requisito]
+[List Paragraph] Componentes Comprados 
+[Esta sección describe cualquier componente comprado y a ser usado en el sistema, cualquier licencia aplicable o restricciones del uso, y cualquier compatibilidad/interoperabilidad asociada o estándares de interfaz.]
+[List Paragraph] RNF #< Componente comprado 1..n>
+[Descripción del requisito]
+[List Paragraph] Interfaz
+[Esta sección define las interfaces que deben soportadas por la aplicación. Debe contener la especificidad adecuada, protocolos, puertos y direcciones lógicas, etc., para que el software pueda desarrollarse y verificarse contra los requisitos de la interfaz. Para mejor comprensión, se divide por los siguientes acápites:]
+[List Paragraph] Interfaces de usuario
+[Describe las interfaces de usuario que deben ser implementadas por el software.]
+[List Paragraph] RNF #< Nombre del requisito no funcional #>
+[Descripción del requisito]
+[List Paragraph] Interfaces Hardware
+[Esta sección define cualquier interfaz del hardware que será soportada por el software, incluyendo la estructura lógica, direcciones físicas, el comportamiento esperado, etc.]
+[List Paragraph] RNF #< Nombre del requisito no funcional #>
+[Descripción del requisito]
+[List Paragraph] Interfaces Software 
+[Esta sección describe las interfaces del software a otros componentes del sistema del software. Éstos pueden ser componentes comprados, componentes reutilizados de otra aplicación o componentes que se desarrollan para subsistemas fuera del alcance de este documento, pero con esta aplicación debe actuar recíprocamente.]
+[List Paragraph] RNF #< Nombre del requisito no funcional #>
+[Descripción del requisito]
+[List Paragraph] Interfaces de Comunicación 
+[Describe cualquier interfaz de comunicaciones a otros sistemas o dispositivos como las redes de área locales, los dispositivos remotos, etc.]
+[List Paragraph] RNF #< Nombre del requisito no funcional #>
+[Descripción del requisito]
+[List Paragraph] Requisitos de Licencia
+[Define cualquier requisito de licencia o restricción de uso que serán seguidos por el software.]
+[List Paragraph] RNF #< Nombre del requisito no funcional #>
+[Descripción del requisito]
+[List Paragraph] Requisitos Legales, de Derecho de Autor y otros.
+[Esta sección describe cualquier denegación legal necesaria, garantías, notificaciones de derecho de autor, patentes, marca comercial o complacencia con logotipo para el software.]
+[List Paragraph] RNF #< Nombre del requisito no funcional #>
+[Descripción del requisito]
+[List Paragraph] Estándares Aplicables 
+[Esta sección describe por referencia cualquier norma o estándar aplicable y las secciones específicas que aplicadas al sistema. Por ejemplo, podría incluir estándares legales, de calidad, regulatorios, normas de la industria para la usabilidad, la interoperabilidad, internacionalización, integración con el sistema operativo, etc.]
+[List Paragraph] RNF #< Nombre del requisito no funcional #>
+[Descripción del requisito]
+[Heading 3] Diagrama de Casos de Uso del sistema
+[Normal] [Diagrama casos de uso del sistema a automatizar. Se recomienda la elaboración de un diagrama donde se muestren las relaciones que se establecen entre los casos de usos identificados y los actores que las inician.
+[Normal] Si existieran, se incluyen en este diagrama las relaciones de include, extend y generalización / especialización entre funcionalidades o los casos de uso, y de generalización / especialización entre los actores, así como los casos de uso asociados con la seguridad. Estructurar los casos de uso en paquetes y poner el diagrama con las dependencias entre ellos.]
+[Heading 3] Descripción de los casos de uso del sistema
+[Normal] En esta sección se deberán incluir la descripción de al menos cuatro (4) casos de usos críticos o arquitectónicamente significativos. Se deberá emplear la siguiente tabla para la descripción de los casos de usos críticos o arquitectónicamente significativos:
+=== TABLE ===
+Caso de Uso: | (1) | (1)
+Actores: | (2) | (2)
+Resumen: | (3) | (3)
+Precondiciones: | (4) | (4)
+Referencias | (5) | (5)
+Prioridad | (6) | (6)
+Flujo Normal de Eventos | Flujo Normal de Eventos | Flujo Normal de Eventos
+Sección “Crear (7)” | Sección “Crear (7)” | Sección “Crear (7)”
+Acción del Actor | Acción del Actor | Respuesta del sistema
+1. | 1. | 1.1
+Sección “Recuperar (7)” | Sección “Recuperar (7)” | Sección “Recuperar (7)”
+Acción del Actor | Acción del Actor | Respuesta del sistema
+4. | 4. | 4.1
+Sección “Actualizar (7)” | Sección “Actualizar (7)” | Sección “Actualizar (7)”
+Acción del Actor | Acción del Actor | Respuesta del sistema
+6. | 6. | 6.1
+Sección “Eliminar (7)” | Sección “Eliminar (7)” | Sección “Eliminar (7)”
+Acción del Actor | Acción del Actor | Respuesta del sistema
+8. | 8. | 8.1
+Flujos Alternos | Flujos Alternos | Flujos Alternos
+E1: (8) | E1: (8) | E1: (8)
+Poscondiciones | (9) | (9)
+Prototipo de Interfaz (10) | Prototipo de Interfaz (10) | Prototipo de Interfaz (10)
+=== END TABLE ===
+[Caption] Figura 1 Modelo de Diseño
+[Normal] Leyenda
+[List Paragraph] Nombre del caso de uso.
+[List Paragraph] Listado de actores que participa en el caso de uso. Identificando quien lo inicia.
+[List Paragraph] Breve descripción del caso de uso.
+[List Paragraph] Descripción del estado que debe tener el sistema para que se ejecute el Caso de Uso
+[List Paragraph] Referencia a requerimientos funcionales o no funcionales, así como otros casos de uso, con los que esté relacionado el caso de uso.
+[List Paragraph] Para poder determinar qué casos de uso se desarrollarán en cada release de construcción, RUP propone clasificarlos de acuerdo al impacto que tienen en la arquitectura en: Críticos, Secundarios, Auxiliares y Opcionales.
+[List Paragraph] Flujo básico: cubre lo que “normalmente” pasa cuando el caso de uso es ejecutado. Debe incluirse una sección por cada una de las secciones del caso de uso (Crear, Recuperar, Actualizar, Eliminar) y especificar el nombre del sujeto objeto del caso de eso. Ejemplo: “Crear estudiante, Recuperar Estudiante, Actualizar Estudiante, etc…”
+[List Paragraph] Flujo alternativo de eventos: cubre el comportamiento opcional o de carácter excepcional en relación con el comportamiento normal.
+[List Paragraph] Descripción del estado en que debe quedar el sistema una vez que se ejecute el Caso de Uso.
+[List Paragraph] Captura del prototipo de la interfaz principal que da respuesta al Caso de uso. Se puede incluir un prototipo por cada sección del caso de uso si se considera necesario. Para ello se deberá usar una herramienta de prototipado, como el Visual Paradigm, Balsamiq Mockups, Axure, Prototiper, etc.
+[Heading 3] Diagrama de paquetes del sistema
+[Normal] Incluir un diagrama de paquetes donde se estructure el modelo de análisis del proyecto. Deben ser cohesivos y débilmente acoplados, donde se minimicen las dependencias entre paquetes. Deben crearse basándose en los requisitos funcionales y en el dominio del problema; y reconocibles por las personas con conocimiento del dominio.
+=== TABLE ===
+Diagrama de paquetes del sistema
+(1)
+=== END TABLE ===
+[Caption] Figura 2 Diagrama de paquetes del sistema
+[Normal] Leyenda:
+[List Paragraph] Representación gráfica del diagrama.
+[Heading 2] Análisis y diseño del sistema
+[Heading 3] Realizaciones de los Casos de Usos del sistema
+[Normal] Representar mediante diagramas de clases del análisis, la realización de al menos cuatro (4) casos de uso (preferiblemente los más representativos, críticos y complejos). Se debe realizar un (1) diagrama de clase del análisis por cada caso de uso. Cada diagrama debe llevar el nombre del caso de uso que representa.
+=== TABLE ===
+Diagrama de clases del análisis del CU <Nombre del CU>
+(1)
+=== END TABLE ===
+[Caption] Figura 2 Diagrama de clases del análisis del CU <Nombre del CU>
+[Normal] Leyenda:
+[List Paragraph] Representación gráfica del diagrama.
+[Normal] También se debe incluir un diagrama de comunicación por cada una de las secciones (Crear, Listar, Detalle, Actualizar, Eliminar, etc.) del caso de uso. Incluir solo una sección por cada CU, ejemplo: sección Crear para el primer CU, Detalle, para el segundo CU, Actualizar para el tercero y Eliminar para el 4to.
+=== TABLE ===
+Diagrama de comunicación de la sección <Nombre de la sección> del CU <Nombre del CU>
+(1)
+=== END TABLE ===
+[Caption] Figura 3 Diagrama de comunicación de la sección <Nombre de la sección> del CU <Nombre del CU>
+[Normal] Leyenda:
+[List Paragraph] Representación gráfica del diagrama.
+[Heading 3] Descripción de la arquitectura
+[Normal] Debe describirse en detalle cómo se estructuró arquitectónicamente el sistema, que incluye la descripción de los patrones arquitectónicos empleados y la estructuración en módulos y subsistemas.
+[Normal] En este epígrafe, se describen los patrones arquitectónicos utilizados, debe quedar demostrado cómo se utilizan en el sistema. Si se identificaron varios módulos o subsistemas, describir cada uno de ellos especificando cuáles son los casos de uso que incluye cada uno.
+[Heading 3] Realizaciones de los Casos de Usos del Diseño
+[Normal] Representar mediante diagramas de clases de diseño, la realización de al menos cuatro (4) casos de uso (preferiblemente los más representativos, críticos y complejos). Se debe realizar un (1) diagrama de clase del diseño por cada caso de uso. Cada diagrama debe llevar el nombre del caso de uso que representa.
+=== TABLE ===
+Diagrama de clases del diseño del CU <Nombre del CU>
+(1)
+=== END TABLE ===
+[Caption] Figura 2 Diagrama de clases del diseño del CU <Nombre del CU>
+[Normal] Leyenda:
+[List Paragraph] Representación gráfica del diagrama.
+[Normal] También se debe incluir un diagrama de secuencia por cada una de las secciones (Crear, Listar, Detalle, Actualizar y Eliminar) del caso de uso. Incluir solo una sección por cada CU, ejemplo: sección Crear para el primer CU, Detalle, para el segundo CU, Actualizar para el tercero y Eliminar para el 4to.
+=== TABLE ===
+Diagrama de secuencia de la sección <Nombre de la sección> del CU <Nombre del CU>
+(1)
+=== END TABLE ===
+[Caption] Figura 3 Diagrama de secuencia de la sección <Nombre de la sección> del CU <Nombre del CU>
+[Normal] Leyenda:
+[List Paragraph] Representación gráfica del diagrama.
+[Heading 3] Definición del Modelo de Datos
+[Normal] Representación gráfica del diagrama donde aparezcan todas las clases persistentes del sistema. Si el sistema es muy complejo o extenso, para ganar en legibilidad, se podrá dividir el diagrama en varias partes. Por ejemplo: Un diagrama por cada una de las Aplicaciones (Apps) del proyecto.
+=== TABLE ===
+Diagrama de clases persistentes
+(1)
+=== END TABLE ===
+[Caption] Figura 4 Diagrama de clases persistentes
+[Normal] Leyenda:
+[List Paragraph] Representación gráfica del diagrama.
+[Normal] Representación gráfica del diagrama elaborado con Visual Paradigm donde aparezcan todas las entidades y sus relaciones que componen la base de datos del sistema. Si el sistema es muy complejo o extenso, para ganar en legibilidad, se podrá dividir el diagrama en varias partes. Por ejemplo: Un diagrama por cada una de las Aplicaciones (Apps) del proyecto.
+=== TABLE ===
+Diagrama Entidad Relación
+(1)
+=== END TABLE ===
+[Caption] Figura 4 Diagrama Entidad Relación
+[Normal] Leyenda:
+[List Paragraph] Representación gráfica del diagrama.
+[Heading 2] Implementación del sistema
+[Heading 3] Despliegue del sistema
+[Normal] [Incluir el diagrama del sistema. Especificar cada uno de los nodos y conexiones, incluyendo notas para documentar cada uno de los elementos incluidos.]
+=== TABLE ===
+Diagrama de despliegue
+(1)
+=== END TABLE ===
+[Caption] Figura 6 Diagrama de despliegue
+[Normal] Leyenda:
+[List Paragraph] Representación gráfica del diagrama.
+[Heading 3] Diagrama de componentes
+[Normal] Aquí es importante la representación de los módulos que componen el producto y sus interrelaciones y dependencias con las plataformas (frameworks) empleadas para facilitar y agilizar el proceso de desarrollo.
+=== TABLE ===
+Diagrama de componentes
+(1)
+=== END TABLE ===
+[Caption] Figura 7 Diagrama de componentes
+[Normal] Leyenda:
+[List Paragraph] Representación gráfica del diagrama.
+[Heading 1] Validación de la propuesta
+[Heading 2] Análisis de Factibilidad
+[Normal] En este epígrafe se tiene que incluir las tablas y cálculos correspondientes a la aplicación del método de estimación de puntos por casos de uso.
+[Heading 2] Planificación temporal y seguimiento del proyecto
+[Normal] En este epígrafe se tiene que hacer referencias a la planificación realizada con el MS Project. (Deben explicarse los principios generales que se emplearon para hacer la planificación, mencionarse los hitos, etc.)
+[Normal] Entre las actividades a planificar, se deben incluir las actividades de definición del documento y del desarrollo del software.
+[Comentario] [Incluye:
+[Comentario] Una línea de tiempo o diagrama Gantt elaborados mostrando la asignación de tiempo a las fases del proyecto o iteraciones
+[Comentario] Identificar los hitos en los que se almacenaran datos del proyecto
+[Comentario] Definir cualquier otro elemento importante]
+=== TABLE ===
+Fase | Número de Iteraciones | Finalización
+Inicio |  | <Semana X>,<dd/mm/aa>
+Elaboración |  | 
+Construcción |  | 
+Transición |  | 
+=== END TABLE ===
+[Caption] Tabla 2 Fases del proyecto y sus iteraciones
+=== TABLE ===
+Fase | Descripción | Hitos
+Inicio | <descripción de los objetivos de la fase> | <Hitos que se deben alcanzar en la fase>
+Elaboración |  | 
+Construcción |  | 
+Transición |  | 
+=== END TABLE ===
+[Caption] Tabla 3 Las fases y sus hitos.
+[Heading 2] Prototipo del Sistema
+[Heading 3] Forma general y principios de la protección y seguridad
+[Normal] Explicar cómo se garantiza e implementa la seguridad del sistema. Tiene que verse en dos vertientes, la primera la seguridad hacia la interacción con los usuarios y la segunda, la seguridad hacia lo interno, o sea cómo se garantiza que el sistema funcione correctamente, cómo reacciona y se recupera ante un fallo, etc.
+[Heading 3] Forma general del tratamiento de errores.
+[Normal] Explicar los principios generales empleados para el tratamiento de errores y validaciones en el sistema. Definir los mensajes de error, advertencia e información.
+[Heading 2] Diseño y resultado de la Estrategia de Pruebas
+[Normal] Definición y descripción del Plan de pruebas trazado, cantidad de pruebas y características. Especificar la cantidad de Requisitos Funcionales y no funcionales del sistema sobre los que se realizaron las pruebas, además detallar por cada iteración del software, los módulos que se fueron probando, especificando la estrategia de prueba usada.
+[Heading 3] Estrategia de prueba
+[Normal] La estrategia de prueba describe el enfoque y los objetivos generales de las actividades de prueba. Incluye los niveles de prueba (unidad, integración, etc.) a ser diseccionados y el tipo de prueba a ser ejecutadas (funcional, stress, etc).
+[Normal] Tipos (Funcionalidad, Usabilidad, Fiabilidad, Performance, Soportabilidad). Cada tipo de prueba contiene especificaciones del tipo.
+[Normal] Niveles (Prueba de desarrollador, Prueba independiente, Prueba de Unidad, Prueba de Integración, Prueba de sistema, Prueba de aceptación) Verificar cumplimiento de los requisitos seguridad.
+[Normal] Para cada prueba realizada se deberán exponer los casos de prueba asociados, de forma que quede documentada la evolución de estas en los escenarios.
+[Heading 3] Resultados de las pruebas
+[Normal] Cuantificar los resultados de las pruebas, para lo cual puede ser usada una tabla comparativa o un gráfico que recogerá, de cada iteración, las pruebas con resultados tanto satisfactorios como insatisfactorios.
+[Normal] Explicar además como fueron solucionados los problemas o errores más significativos que arrojaron las pruebas en un momento dado, y que luego fueron corregidos en las siguientes iteraciones.
+[Heading 1] Conclusiones
+[Normal] En las conclusiones debe quedar bien preciso y de forma breve el cumplimiento de los objetivos del trabajo. Las conclusiones deben ser una consecuencia lógica de lo expuesto en el cuerpo del documento. Suelen redactarse en forma de párrafos enumerados o marcados con viñetas, donde en cada uno se aborda un aspecto de los principales resultados obtenidos. Incluir un análisis de los beneficios del producto, los cuales pueden ser: Beneficios de carácter técnico, Beneficios económicos tangibles, Beneficios intangibles (económicos, sociales o políticos). Se tendrá en cuenta la satisfacción de los intereses de la defensa del país (si aplica).
+[Heading 1] Recomendaciones
+[Normal] Existen fundamentalmente dos tipos de recomendaciones: Recomendaciones para la utilización de los resultados del trabajo y recomendaciones para completar o extender el trabajo realizado. Las recomendaciones se escriben de forma análoga a las conclusiones.
+[Heading 1] Bibliografía
+[Normal] Los datos (autor, título, lugar donde fue publicado, año, etc.) de todas las fuentes bibliográficas utilizadas y referenciadas en el texto de un documento científico-técnico. Se utilizará la norma APA 6taedición y cualquier gestor bibliográfico que cumpla con esta norma.
+[Heading 1] Glosario de términos y siglas
+[Normal] [Opcional] En caso de ser necesario se elabora un glosario de términos y siglas donde se incluye una explicación de determinados términos y siglas utilizadas en el texto para facilitar su comprensión. Generalmente se incluyen los términos que tienen menor difusión en un campo profesional, los de otro campo profesional, o aquellos términos conocidos, pero que se usan con un significado diferente en el texto. Además, pueden ser incluidas las siglas utilizadas en el documento para facilitar su lectura. La estructura y organización del glosario es similar a la de un diccionario.
+=== TABLE ===
+Término | Definición
+Término 1 | <definición1>
+Término 2 | <definición2>
+Término 3 | <definición3>
+=== END TABLE ===
+[Heading 1] Anexos
+[Normal] [Opcional] Como su nombre lo indica, los anexos se utilizan para incluir toda aquella información que se considere importante para la comprensión del trabajo, pero no imprescindible (por eso se dice que es de carácter complementario). En los anexos se suele incluir: modelos de cuestionarios y entrevistas, tablas de datos colectados, esquemas, figuras, etc. Se puede utilizar la cantidad de anexos que estime conveniente el autor. A todos los anexos se debe hacer referencia en el lugar del documento que estime conveniente su autor.

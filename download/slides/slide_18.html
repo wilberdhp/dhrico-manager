@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Conclusiones y cierre · DHRICO SalesPro</title>
+<link rel="stylesheet" href="global.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+  .slide-root { width:1280px; height:720px; background:var(--bg); color:var(--ink); position:relative; overflow:hidden; font-family:var(--font-body); }
+  .h-title { font-family:var(--font-heading); }
+  .conc-card { background:var(--bg-card); border-radius:var(--r-md); padding:14px 16px; box-shadow:var(--shadow-soft); border-top:3px solid var(--primary); display:flex; gap:12px; align-items:flex-start; }
+  .conc-num { font-family:var(--font-num); font-weight:800; color:var(--primary); font-size:34px; line-height:1; flex:0 0 auto; }
+  .conc-body { font-size:12.5px; color:var(--ink-2); line-height:1.45; }
+  .reco-band { background:var(--bg-soft); border:1px solid var(--line); border-radius:var(--r-sm); padding:10px 14px; }
+</style>
+</head>
+<body>
+<div class="slide-root">
+  <div class="top-band"></div>
+
+  <!-- Header -->
+  <div style="padding:30px 56px 0 56px;">
+    <span class="pill pill-blue"><span class="material-icons" style="font-size:14px;">flag</span>Conclusiones</span>
+    <h1 class="h-title" style="font-size:34px; color:var(--primary); margin-top:8px; line-height:1.2;">DHRICO SalesPro cumple el objetivo general del trabajo</h1>
+  </div>
+
+  <!-- Three conclusions -->
+  <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; padding:18px 56px 0 56px;">
+    <div class="conc-card">
+      <div class="conc-num">01</div>
+      <p class="conc-body">
+        Sistema web monolítico Next.js con <strong style="color:var(--ink);">10 módulos</strong>, RBAC de <strong style="color:var(--ink);">5 roles</strong> y auditoría completa de <strong style="color:var(--ink);">12 tipos</strong> de acciones.
+      </p>
+    </div>
+    <div class="conc-card">
+      <div class="conc-num">02</div>
+      <p class="conc-body">
+        Las <strong style="color:var(--ink);">12 reglas del negocio</strong> se implementaron y verificaron en las pruebas, incluida la unicidad del barcode y el correlativo de factura.
+      </p>
+    </div>
+    <div class="conc-card" style="border-top-color:var(--green);">
+      <div class="conc-num" style="color:var(--green-2);">03</div>
+      <p class="conc-body">
+        Factibilidad demostrada: <strong style="color:var(--ink);">142,2 UCP</strong> · <strong style="color:var(--ink);">7/7 pruebas conformes</strong> · 100 % open source y sin costos de licencia.
+      </p>
+    </div>
+  </div>
+
+  <!-- Recommendations band -->
+  <div style="padding:14px 56px 0 56px;">
+    <div class="reco-band">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+        <span class="material-icons" style="color:var(--accent-2); font-size:16px;">lightbulb</span>
+        <span style="font-size:11px; font-weight:700; color:#8a6b00; letter-spacing:0.06em; text-transform:uppercase;">Recomendaciones</span>
+      </div>
+      <p style="font-size:12.5px; color:var(--ink-2); line-height:1.45;">
+        Migrar a PostgreSQL cuando el volumen lo requiera · ampliar con módulo de compras e informes fiscales · automatizar la suite de pruebas en CI.
+      </p>
+    </div>
+  </div>
+
+  <!-- Closing block -->
+  <div style="position:absolute; left:56px; right:56px; bottom:74px;">
+    <div class="card-accent" style="background:rgba(0,151,57,0.08); border-left:4px solid var(--green); border:1px solid rgba(0,151,57,0.25); border-left:5px solid var(--green); border-radius:var(--r-md); padding:18px 26px; display:flex; align-items:center; justify-content:space-between; gap:24px;">
+      <div style="display:flex; align-items:center; gap:14px;">
+        <span class="material-icons" style="color:var(--green-2); font-size:34px;">forum</span>
+        <p style="font-family:var(--font-heading); font-size:28px; color:var(--green-2); font-weight:700;">Obrigado. ¿Preguntas?</p>
+      </div>
+      <img src="assets/logo-dhrico-mark.png" alt="DHRICO" style="height:54px; width:auto;">
+    </div>
+  </div>
+
+  <div class="page-mark">18 / 18</div>
+  <div class="deck-mark">DHRICO SalesPro · Defensa</div>
+</div>
+
+<aside data-notes class="hidden">
+- Cierre de la defensa: DHRICO SalesPro cumple el objetivo general del trabajo.
+- Conclusión 01: sistema web monolítico Next.js con 10 módulos, RBAC de 5 roles y auditoría de 12 tipos de acciones.
+- Conclusión 02: las 12 reglas del negocio se implementaron y verificaron, incluida la unicidad del barcode y el correlativo de factura.
+- Conclusión 03: factibilidad demostrada con 142,2 UCP, 7/7 pruebas conformes y 100 % open source sin costos de licencia.
+- Recomendaciones y cierre: agradecer, invitar a preguntas y abrir el turno de intervenciones del tribunal.
+</aside>
+</body>
+</html>

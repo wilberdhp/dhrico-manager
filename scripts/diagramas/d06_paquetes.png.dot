@@ -1,0 +1,21 @@
+digraph PKG {
+graph [fontname="DejaVu Sans", bgcolor="white", pad=0.35, nodesep=0.45, ranksep=1.0]
+node [fontname="DejaVu Sans"]
+edge [fontname="DejaVu Sans", color="#64748B", penwidth=1.25]
+  rankdir=TB;
+  nodesep=0.6; ranksep=0.9;
+  p1 [shape=folder, style="filled", fillcolor="#E9EEF3", color="#4C6EF5", penwidth=1.6, label=<<B>«package» Presentación</B><BR/><FONT POINT-SIZE="9.5">shell: app-shell, sidebar, topbar,<BR/>module-router, branch-context<BR/>modules: dashboard, pos, products, categories,<BR/>sales-history, customers, stock, users,<BR/>settings, audit<BR/>ui: componentes shadcn/ui</FONT>>, fontsize=11, fontcolor="#243447"]
+  p2 [shape=folder, style="filled", fillcolor="#FEF3C7", color="#D97706", penwidth=1.6, label=<<B>«package» API (Route Handlers)</B><BR/><FONT POINT-SIZE="9.5">auth, session, products, categories, sales,<BR/>customers, users, settings, audit,<BR/>stock-movements, branches, dashboard, seed</FONT>>, fontsize=11, fontcolor="#243447"]
+  p3 [shape=folder, style="filled", fillcolor="#F0FDF4", color="#059669", penwidth=1.6, label=<<B>«package» Infraestructura</B><BR/><FONT POINT-SIZE="9.5">lib: auth (NextAuth), db (Prisma),<BR/>permissions (RBAC + auditoría), utils, i18n</FONT>>, fontsize=11, fontcolor="#243447"]
+  p4 [shape=folder, style="filled", fillcolor="#FFF7ED", color="#B45309", penwidth=1.6, label=<<B>«package» Facturación</B><BR/><FONT POINT-SIZE="9.5">lib: invoice-print (HTML A4),<BR/>invoice-pdf (React-PDF)</FONT>>, fontsize=11, fontcolor="#243447"]
+  p5 [shape=folder, style="filled", fillcolor="#F5F3FF", color="#7C3AED", penwidth=1.6, label=<<B>«package» Tiempo real</B><BR/><FONT POINT-SIZE="9.5">lib: realtime (cliente socket.io), realtime-server<BR/>mini-services/notifications (servidor)</FONT>>, fontsize=11, fontcolor="#243447"]
+  p6 [shape=folder, style="filled", fillcolor="#F1F5F9", color="#64748B", penwidth=1.6, label=<<B>«package» Datos</B><BR/><FONT POINT-SIZE="9.5">prisma/schema.prisma<BR/>SQLite (db/custom.db)</FONT>>, fontsize=11, fontcolor="#243447"]
+  p1 -> p2 [label="«use»  HTTP /api", fontsize=10, fontcolor="#243447"];
+  p1 -> p3 [label="«use»", fontsize=10, fontcolor="#243447"];
+  p1 -> p5 [label="«use»  WebSocket", fontsize=10, fontcolor="#243447", constraint=false];
+  p2 -> p3 [label="«use»", fontsize=10, fontcolor="#243447"];
+  p2 -> p4 [label="«use»", fontsize=10, fontcolor="#243448", constraint=false];
+  p2 -> p5 [label="«use»  HTTP :3004", fontsize=10, fontcolor="#243447", constraint=false];
+  p3 -> p6 [label="«use»  Prisma ORM", fontsize=10, fontcolor="#243447"];
+  { rank=same; p1; p5 }
+}

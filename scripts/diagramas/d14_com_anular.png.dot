@@ -1,0 +1,23 @@
+digraph CM4 {
+graph [fontname="DejaVu Sans", bgcolor="white", pad=0.35, nodesep=0.5, ranksep=0.9]
+node [fontname="DejaVu Sans"]
+edge [fontname="DejaVu Sans", color="#64748B", penwidth=1.25]
+  rankdir=TB;
+  nodesep=0.6; ranksep=0.9;
+  a [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#4C6EF5"><TR><TD BGCOLOR="#EFF6FF"><U><B>admin : Administrador</B></U></TD></TR></TABLE>>]
+  v [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#4C6EF5"><TR><TD BGCOLOR="#EFF6FF"><U><B>vista : VistaDetalleVenda</B></U></TD></TR></TABLE>>]
+  c [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#4C6EF5"><TR><TD BGCOLOR="#EFF6FF"><U><B>control : ControladorAnulação</B></U></TD></TR></TABLE>>]
+  vd [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#4C6EF5"><TR><TD BGCOLOR="#EFF6FF"><U><B>venda : Venta</B></U><BR/><FONT POINT-SIZE="9"> DH-000008</FONT></TD></TR></TABLE>>]
+  p [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#4C6EF5"><TR><TD BGCOLOR="#EFF6FF"><U><B>produto : Produto</B></U></TD></TR></TABLE>>]
+  m [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#4C6EF5"><TR><TD BGCOLOR="#EFF6FF"><U><B>mov : MovimentoStock</B></U></TD></TR></TABLE>>]
+  l [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#4C6EF5"><TR><TD BGCOLOR="#EFF6FF"><U><B>log : LogAuditoría</B></U></TD></TR></TABLE>>]
+  a -> v [label="1: anular(motivo)", fontsize=9.5, fontcolor="#243447", color="#4C6EF5"];
+  v -> c [label="2: PATCH /api/sales", fontsize=9.5, fontcolor="#243447", color="#4C6EF5"];
+  c -> vd [label="3: findUnique(venda)", fontsize=9.5, fontcolor="#243447", color="#4C6EF5"];
+  c -> vd [label="4: update(ANULADA, motivo)", fontsize=9.5, fontcolor="#243447", color="#4C6EF5"];
+  c -> p [label="5: update(restaurar existência)", fontsize=9.5, fontcolor="#243447", color="#4C6EF5"];
+  c -> m [label="6: create(ANULACIÓN, +quantidades)", fontsize=9.5, fontcolor="#243447", color="#4C6EF5"];
+  c -> l [label="7: create(CANCEL_SALE)", fontsize=9.5, fontcolor="#243447", color="#4C6EF5"];
+  c -> v [label="8: 200 venda anulada", fontsize=9.5, fontcolor="#243447", color="#4C6EF5"];
+  v -> a [label="9: confirmação", fontsize=9.5, fontcolor="#243447", color="#4C6EF5"];
+}

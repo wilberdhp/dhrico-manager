@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>DHRICO SalesPro — Objetivo y tareas</title>
+<link rel="stylesheet" href="global.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+  .slide { padding: 60px 80px 56px; display: flex; flex-direction: column; align-items: center; }
+  .km-pill {
+    padding: 7px 18px; border-radius: 999px;
+    background: rgba(0,39,118,0.10); color: var(--primary);
+    font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+  }
+  .km-title {
+    font-family: var(--font-heading); font-weight: 900; font-size: 40px;
+    color: var(--primary); line-height: 1.18; text-align: center;
+    max-width: 1040px; margin-top: 18px;
+  }
+  .spec-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 34px; width: 100%; }
+  .spec-card {
+    background: var(--bg-card); border-radius: var(--r-md);
+    padding: 16px 14px; box-shadow: var(--shadow-soft);
+    border-top: 3px solid var(--green);
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .spec-num {
+    font-family: var(--font-num); font-weight: 800; font-size: 26px;
+    color: var(--primary); line-height: 1;
+  }
+  .spec-txt { font-size: 13px; color: var(--ink); line-height: 1.35; font-weight: 500; }
+  .stat-band {
+    margin-top: 30px; display: flex; gap: 22px; align-items: stretch;
+    background: var(--primary); color: #fff; border-radius: var(--r-md);
+    padding: 18px 28px; width: 100%; justify-content: space-around;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: var(--font-num); font-weight: 800; font-size: 36px;
+    color: var(--accent); line-height: 1;
+  }
+  .stat-lbl { font-size: 13px; color: #e6ecf7; margin-top: 4px; letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600; }
+  .stat-sep { width: 1px; background: rgba(255,255,255,0.18); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="top-band"></div>
+
+  <div class="km-pill">OBJETIVO GENERAL</div>
+
+  <h1 class="km-title">
+    Desarrollar DHRICO SalesPro, un sistema web de gestión de ventas e inventarios multiusuario basado en Next.js.
+  </h1>
+
+  <div class="spec-row">
+    <div class="spec-card">
+      <div class="spec-num">01</div>
+      <div class="spec-txt">Modelar el negocio (CUN, actores, reglas)</div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-num">02</div>
+      <div class="spec-txt">Especificar requisitos funcionales y no funcionales</div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-num">03</div>
+      <div class="spec-txt">Diseñar arquitectura y modelo de datos</div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-num">04</div>
+      <div class="spec-txt">Implementar los 10 módulos con RBAC y auditoría</div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-num">05</div>
+      <div class="spec-txt">Validar con factibilidad, planificación y pruebas</div>
+    </div>
+  </div>
+
+  <div class="stat-band">
+    <div class="stat-item">
+      <div class="stat-num">5</div>
+      <div class="stat-lbl">Roles</div>
+    </div>
+    <div class="stat-sep"></div>
+    <div class="stat-item">
+      <div class="stat-num">17</div>
+      <div class="stat-lbl">Casos de uso</div>
+    </div>
+    <div class="stat-sep"></div>
+    <div class="stat-item">
+      <div class="stat-num">10</div>
+      <div class="stat-lbl">Módulos</div>
+    </div>
+  </div>
+
+  <div class="page-mark">04 / 18</div>
+  <div class="deck-mark">DHRICO SalesPro · Defensa</div>
+</div>
+
+<aside data-notes class="hidden">
+  <ul>
+    <li>Enunciar el objetivo general: sistema web multiusuario de ventas e inventarios en Next.js.</li>
+    <li>Listar los 5 objetivos específicos: modelado, requisitos, diseño, implementación y validación.</li>
+    <li>Resaltar la cifra clave: 5 roles, 17 casos de uso y 10 módulos funcionales.</li>
+    <li>Subrayar RBAC y auditoría como ejes transversales del sistema.</li>
+    <li>Cerrar enlazando con el modelo de negocio que se verá a continuación.</li>
+  </ul>
+</aside>
+</body>
+</html>

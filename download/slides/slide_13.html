@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Prototipo: panel y POS · DHRICO SalesPro</title>
+<link rel="stylesheet" href="global.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+  .slide-root { width:1280px; height:720px; background:var(--bg); color:var(--ink); position:relative; overflow:hidden; font-family:var(--font-body); }
+  .h-title { font-family:var(--font-heading); }
+  .img-card { background:#fff; border:1px solid var(--line); border-radius:var(--r-md); box-shadow:var(--shadow-card); padding:10px; display:flex; flex-direction:column; height:100%; }
+  .img-card img { width:100%; height:380px; object-fit:contain; object-position:top center; border-radius:6px; background:#f8fafc; }
+  .caption { font-size:12px; color:var(--muted); line-height:1.45; margin-top:10px; }
+</style>
+</head>
+<body>
+<div class="slide-root">
+  <div class="top-band"></div>
+
+  <!-- Header -->
+  <div style="padding:34px 56px 0 56px;">
+    <span class="pill pill-amber"><span class="material-icons" style="font-size:14px;">play_circle</span>Sección 05 · Implementación y prototipo</span>
+    <h1 class="h-title" style="font-size:34px; color:var(--primary); margin-top:10px; line-height:1.15;">Prototipo en ejecución</h1>
+    <p style="font-size:16px; color:var(--ink-2); margin-top:6px;">
+      Base de demostración: 2 sucursales · 4 categorías · 10 productos · 5 clientes · 6 usuarios
+    </p>
+  </div>
+
+  <!-- Two image columns -->
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:22px; padding:20px 56px 0 56px;">
+    <!-- Left -->
+    <div class="img-card">
+      <img src="assets/02-dashboard.png" alt="Panel del superadministrador">
+      <p class="caption">
+        <strong style="color:var(--ink-2);">Panel del superadministrador:</strong> KPIs del día/mes/año, tendencia 30 días, top productos, ventas por categoría/vendedor/pago, alertas de stock bajo.
+      </p>
+    </div>
+    <!-- Right -->
+    <div class="img-card">
+      <img src="assets/03-pos.png" alt="Punto de venta">
+      <p class="caption">
+        <strong style="color:var(--ink-2);">Punto de venta:</strong> búsqueda por SKU/barcode, carrito, descuento, 4 formas de pago; producto agotado (DH-003) con botón deshabilitado.
+      </p>
+    </div>
+  </div>
+
+  <!-- Footer note -->
+  <div style="position:absolute; left:56px; right:56px; bottom:52px; display:flex; align-items:center; gap:10px;">
+    <span class="material-icons" style="color:var(--green); font-size:18px;">verified</span>
+    <p style="font-size:13px; color:var(--ink-2);">
+      Capturas extraídas del prototipo funcional sobre datos reales de DHRICO I &amp; E — evidencia visual de los dos módulos de mayor valor para el usuario final.
+    </p>
+  </div>
+
+  <div class="page-mark">13 / 18</div>
+  <div class="deck-mark">DHRICO SalesPro · Defensa</div>
+</div>
+
+<aside data-notes class="hidden">
+- Presentar el prototipo en ejecución con datos reales de DHRICO: 2 sucursales, 4 categorías, 10 productos, 5 clientes y 6 usuarios.
+- A la izquierda, el panel del superadministrador: KPIs del día, mes y año, tendencia de 30 días, top productos y alertas de stock bajo.
+- A la derecha, el punto de venta: búsqueda por SKU o barcode, carrito, descuento y 4 formas de pago.
+- Destacar el producto agotado DH-003 con el botón deshabilitado, evidencia del bloqueo de stock negativo (RN5).
+- Cerrar diciendo que estos dos módulos concentran el mayor valor para el usuario final.
+</aside>
+</body>
+</html>

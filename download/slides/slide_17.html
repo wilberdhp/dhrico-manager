@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Resultados de las pruebas · DHRICO SalesPro</title>
+<link rel="stylesheet" href="global.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+  .slide-root { width:1280px; height:720px; background:var(--bg); color:var(--ink); position:relative; overflow:hidden; font-family:var(--font-body); }
+  .h-title { font-family:var(--font-heading); }
+  .col-card { border-radius:var(--r-md); padding:18px 20px; height:100%; }
+  .col-card.card { background:var(--bg-card); }
+  .calc-row { display:flex; justify-content:space-between; align-items:baseline; padding:5px 0; border-bottom:1px dashed var(--line); font-size:12.5px; color:var(--ink-2); }
+  .calc-row:last-child { border-bottom:none; }
+  .calc-row .v { font-family:var(--font-num); font-weight:700; color:var(--primary); }
+  .result-box { background:rgba(0,151,57,0.10); border:1px solid rgba(0,151,57,0.25); border-radius:var(--r-sm); padding:10px 12px; margin-top:10px; }
+  .res-table { width:100%; border-collapse:collapse; font-size:11.5px; }
+  .res-table th, .res-table td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); }
+  .res-table th { background:#fff; color:var(--primary); font-weight:700; font-size:10.5px; letter-spacing:0.04em; text-transform:uppercase; }
+  .res-table td.id { font-family:var(--font-num); font-weight:700; color:var(--primary); width:40px; }
+  .res-table td.res { color:var(--green-2); font-weight:700; white-space:nowrap; }
+  .res-table td .sub { display:block; font-size:10.5px; color:var(--muted); font-weight:500; margin-top:1px; }
+</style>
+</head>
+<body>
+<div class="slide-root">
+  <div class="top-band"></div>
+
+  <!-- Header -->
+  <div style="padding:30px 56px 0 56px;">
+    <span class="pill pill-blue"><span class="material-icons" style="font-size:14px;">science</span>Sección 06 · Validación</span>
+    <h1 class="h-title" style="font-size:30px; color:var(--primary); margin-top:8px; line-height:1.15;">Estrategia y resultados de pruebas</h1>
+    <p style="font-size:15px; color:var(--ink-2); margin-top:4px;">Caja blanca (McCabe) + caja negra (partición equivalente)</p>
+  </div>
+
+  <!-- Two columns -->
+  <div style="display:grid; grid-template-columns:0.85fr 1.15fr; gap:18px; padding:16px 56px 0 56px;">
+    <!-- Left: white box -->
+    <div class="col-card card">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
+        <span class="material-icons" style="color:var(--primary); font-size:20px;">code</span>
+        <h3 style="font-family:var(--font-heading); font-size:16px; color:var(--primary);">Caja blanca</h3>
+      </div>
+      <p style="font-size:12.5px; color:var(--ink-2); margin-bottom:8px;">
+        Función <span style="font-family:var(--font-mono); background:#fff; padding:1px 5px; border-radius:4px; font-size:11.5px;">authorize()</span> de <span style="font-family:var(--font-mono); font-size:11.5px;">src/lib/auth.ts</span>
+      </p>
+      <div class="calc-row"><span>Puntos de decisión (D)</span><span class="v">16</span></div>
+      <ul style="list-style:disc; padding-left:18px; margin:2px 0 4px; color:var(--ink-2); font-size:12px; line-height:1.35;">
+        <li>sentencias <span style="font-family:var(--font-mono); font-size:11px;">if</span> &nbsp;6</li>
+        <li>operadores <span style="font-family:var(--font-mono); font-size:11px;">&amp;&amp;</span> &nbsp;1</li>
+        <li>operadores <span style="font-family:var(--font-mono); font-size:11px;">||</span> &nbsp;4</li>
+        <li>ternarios &nbsp;3</li>
+        <li>coalescencia <span style="font-family:var(--font-mono); font-size:11px;">??</span> &nbsp;2</li>
+      </ul>
+      <div class="calc-row" style="border-bottom:none; padding-top:9px;"><span style="font-weight:700; color:var(--ink);">Complejidad C = D + 1</span><span class="v" style="font-size:18px;">17</span></div>
+      <div class="result-box">
+        <p style="font-size:12.5px; color:var(--green-2); font-weight:700;">→ 17 caminos independientes cubiertos.</p>
+      </div>
+    </div>
+
+    <!-- Right: black box -->
+    <div class="col-card card-accent" style="border-left-color:var(--primary);">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
+        <span class="material-icons" style="color:var(--primary); font-size:20px;">bug_report</span>
+        <h3 style="font-family:var(--font-heading); font-size:16px; color:var(--primary);">Caja negra · 7 casos ejecutados</h3>
+      </div>
+      <table class="res-table">
+        <thead>
+          <tr><th>Id</th><th>Caso</th><th>Resultado</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="id">EC1</td><td>Autenticación exitosa<span class="sub">LOGIN registrado en auditoría</span></td><td class="res">✓ Conforme</td></tr>
+          <tr><td class="id">EC2</td><td>Contraseña incorrecta<span class="sub">FAILED_LOGIN 1/5</span></td><td class="res">✓ Conforme</td></tr>
+          <tr><td class="id">EC3</td><td>Barcode duplicado<span class="sub">rechazo de 7890001</span></td><td class="res">✓ Conforme</td></tr>
+          <tr><td class="id">EC4</td><td>Vendedor sin costo<span class="sub">columnas ocultas</span></td><td class="res">✓ Conforme</td></tr>
+          <tr><td class="id">EC5</td><td>Venta end-to-end<span class="sub">DH-000009, stock 70→69</span></td><td class="res">✓ Conforme</td></tr>
+          <tr><td class="id">EC6</td><td>Producto agotado<span class="sub">botón deshabilitado</span></td><td class="res">✓ Conforme</td></tr>
+          <tr><td class="id">EC7</td><td>Imprimir factura<span class="sub">A4 DH-000008</span></td><td class="res">✓ Conforme</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Footer note -->
+  <div style="position:absolute; left:56px; right:56px; bottom:52px; display:flex; align-items:center; gap:10px; background:rgba(0,151,57,0.08); padding:10px 14px; border-radius:var(--r-sm); border-left:3px solid var(--green);">
+    <span class="material-icons" style="color:var(--green-2); font-size:18px;">verified</span>
+    <p style="font-size:13px; color:var(--ink-2); font-weight:600;">
+      7/7 conformes — RN1, RN2, RN5, RN6, RN9 y RN11 verificadas; atomicidad transaccional confirmada.
+    </p>
+  </div>
+
+  <div class="page-mark">17 / 18</div>
+  <div class="deck-mark">DHRICO SalesPro · Defensa</div>
+</div>
+
+<aside data-notes class="hidden">
+- Estrategia de pruebas combinada: caja blanca con McCabe y caja negra por partición equivalente.
+- Caja blanca sobre authorize() de src/lib/auth.ts: 16 puntos de decisión (6 if, 1 &&, 4 ||, 3 ternarios, 2 ??) y complejidad ciclomática C = 17, cubriendo 17 caminos independientes.
+- Caja negra: 7 casos ejecutados, todos conformes — autenticación, contraseña incorrecta, barcode duplicado, vendedor sin costo, venta end-to-end, producto agotado e impresión de factura.
+- Destacar EC5: venta DH-000009 con stock bajando de 70 a 69, evidencia de atomicidad transaccional.
+- Cierre: 7/7 conformes, verificadas RN1, RN2, RN5, RN6, RN9 y RN11.
+</aside>
+</body>
+</html>

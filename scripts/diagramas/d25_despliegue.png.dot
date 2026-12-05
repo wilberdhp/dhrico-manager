@@ -1,0 +1,13 @@
+digraph DEP {
+graph [fontname="DejaVu Sans", bgcolor="white", pad=0.35, nodesep=0.55, ranksep=1.1]
+node [fontname="DejaVu Sans"]
+edge [fontname="DejaVu Sans", color="#64748B", penwidth=1.25]
+  rankdir=LR;
+  nodesep=0.7; ranksep=1.4;
+  cli [shape=box3d, style="filled", fillcolor="#E9EEF3", color="#4C6EF5", penwidth=1.6, label=<<B>«device» Estación del cliente</B><BR/><FONT POINT-SIZE="10">Navegador web<BR/>(Chrome / Edge / Firefox)</FONT>>, fontsize=11, fontcolor="#243447"];
+  srv [shape=box3d, style="filled", fillcolor="#F0FDF4", color="#059669", penwidth=1.6, label=<<B>«device» Servidor de aplicaciones</B><BR/><FONT POINT-SIZE="10">Node.js / Bun — Linux</FONT><BR/><BR/><B>DHRICO SalesPro (Next.js 16)</B><BR/><FONT POINT-SIZE="10">SSR + API Routes — puerto 3000<BR/>Prisma ORM — SQLite (db/custom.db)</FONT><BR/><BR/><B>Servidor de notificaciones</B><BR/><FONT POINT-SIZE="10">Socket.IO — WS :3003 / HTTP :3004</FONT><BR/><BR/><B>Caddy (proxy inverso)</B><BR/><FONT POINT-SIZE="10">puerto 81</FONT>>, fontsize=11, fontcolor="#243447"];
+  cli -> srv [label="  HTTPS / HTTP (HTML, JSON)  ", fontsize=10, fontcolor="#243447"];
+  srv -> cli [label="  WebSocket (notificações)  ", fontsize=10, fontcolor="#243447", dir=both, style=dashed];
+  adm [shape=box3d, style="filled", fillcolor="#FEF3C7", color="#D97706", penwidth=1.6, label=<<B>«device» Terminal de administración</B><BR/><FONT POINT-SIZE="10">Navegador web (roles ADMIN /<BR/>SUPER_ADMIN)</FONT>>, fontsize=11, fontcolor="#243447"];
+  adm -> srv [label="  HTTPS  ", fontsize=10, fontcolor="#243447"];
+}

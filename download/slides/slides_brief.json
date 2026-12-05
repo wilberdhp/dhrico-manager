@@ -1,0 +1,123 @@
+{
+  "design": {
+    "title": "DHRICO SalesPro — Defensa de Trabajo de Curso",
+    "style_name": "Académico corporativo Brasil",
+    "palette": {"background": "#ffffff", "primary": "#002776", "accent": "#fedd00"},
+    "typography": {"heading": "Merriweather", "body": "Inter", "numeric": "Inter"},
+    "reference": "Identidad DHRICO (bandera de Brasil) sobre base académica blanca"
+  },
+  "global_css_path": "/home/z/my-project/download/slides/global.css",
+  "slides_dir": "/home/z/my-project/download/slides",
+  "language": "es",
+  "speaker_notes": "short",
+  "slides": [
+    {
+      "title": "Portada",
+      "layout": "cover",
+      "output_path": "/home/z/my-project/download/slides/slide_01.html",
+      "task_brief": "Portada de la defensa. Distribución vertical centrada, fondo blanco con la banda tricolor superior (verde→amarillo→azul) y la marca de página.\n\nLogo: usa el archivo local `assets/logo-dhrico-mark.png` (ruta relativa desde el HTML: `assets/logo-dhrico-mark.png`) en el centro superior, ~96px de alto.\n\nEyebrow (pill-amber): TRABAJO DE CURSO DE INGENIERÍA DE SOFTWARE · 2024\nTítulo principal (font-heading, ~52px, color primary): DHRICO SalesPro\nSubtítulo (~26px, color ink-2): Sistema de gestión de ventas e inventarios multiusuario para la empresa DHRICO I & E (Brasil)\n\nBloque inferior en 2 columnas:\n  - Izquierda: Autor: 【Nombre del estudiante】 · Tutor: 【Nombre del tutor】\n  - Derecha: Universidad de Camagüey “Ignacio Agramonte Loynaz” · Facultad de Informática y Ciencias Exactas\n\nPie centrado: Camagüey, 2024\n\nMarcar el pie de página con .page-mark “01 / 18” y .deck-mark “DHRICO SalesPro · Defensa”."
+    },
+    {
+      "title": "Agenda",
+      "layout": "agenda",
+      "output_path": "/home/z/my-project/download/slides/slide_02.html",
+      "task_brief": "Agenda de la defensa en 6 bloques numerados (bento grid 3×2). Cada bloque: número grande (big-num) + título corto + una línea descriptiva.\n\n01 Contexto y problema · La empresa DHRICO I & E y la gestión manual dispersa\n02 Modelo de negocio · Actores, trabajadores, reglas y casos de uso del negocio\n03 Visión del producto · Roles, requisitos funcionales y no funcionales\n04 Arquitectura y diseño · Next.js monolítico, UML y modelo de datos\n05 Implementación y prototipo · Diez módulos en ejecución sobre datos reales\n06 Validación · Factibilidad, planificación y resultados de pruebas\n\nNota a pie: “Duración prevista: 15 minutos · 18 diapositivas”. page-mark “02 / 18”."
+    },
+    {
+      "title": "Contexto y problema",
+      "layout": "split-text-image",
+      "output_path": "/home/z/my-project/download/slides/slide_03.html",
+      "task_brief": "Dos columnas. Izquierda (texto): título “1 · Contexto y problema” y subtítulo “Comercio minorista con operación multisucursal”.\n\nPárrafo: DHRICO I & E (CNPJ 12.345.678/0001-90) es una empresa brasileña de importación y exportación con una matriz en São Paulo y una filial en Río de Janeiro. Comercializa electrónica, accesorios, artículos del hogar y herramientas en moneda real (R$).\n\nBloque “Problema” (card-accent, borde verde): La gestión se realizaba de forma manual y dispersa — registros de stock por sucursal, facturación en papel sin correlativo, descuentos sin límite verificable y sin auditoría de operaciones.\n\nTres píldoras de impacto: errores de stock · facturas heterogéneas · sin trazabilidad.\n\nDerecha (imagen): `assets/01-login.png` (captura de la pantalla de entrada del sistema) en una tarjeta con sombra, caption pequeño: “Pantalla de entrada de DHRICO SalesPro”.\n\npage-mark “03 / 18”."
+    },
+    {
+      "title": "Objetivo y tareas",
+      "layout": "key-message",
+      "output_path": "/home/z/my-project/download/slides/slide_04.html",
+      "task_brief": "Mensaje clave centrado.\n\nPill azul: OBJETIVO GENERAL\nTítulo grande (font-heading, 40px): Desarrollar DHRICO SalesPro, un sistema web de gestión de ventas e inventarios multiusuario basado en Next.js.\n\nDebajo, una fila de 5 objetivos específicos en píldoras numeradas (01–05) con una línea cada una:\n01 Modelar el negocio (CUN, actores, reglas)\n02 Especificar requisitos funcionales y no funcionales\n03 Diseñar arquitectura y modelo de datos\n04 Implementar los 10 módulos con RBAC y auditoría\n05 Validar con factibilidad, planificación y pruebas\n\nFranja inferior con tres datos destacados: 5 roles · 17 casos de uso · 10 módulos.\n\npage-mark “04 / 18”."
+    },
+    {
+      "title": "Modelo de negocio",
+      "layout": "split-text-image",
+      "output_path": "/home/z/my-project/download/slides/slide_05.html",
+      "task_brief": "Sección 02 — Modelo de negocio.\n\nIzquierda (texto): título “2 · Modelo de negocio” y subtítulo “Procesos, actores y reglas del negocio”.\n\nBloque “Actores del negocio” (card): tabla compacta de 2 filas — Cliente (inicia la venta) · Proveedor (suministra la mercancía).\n\nBloque “Trabajadores del negocio” (card): 5 píldoras en una fila — VENDEDOR · ALMACENISTA · CONTADOR · ADMINISTRADOR · SUPER_ADMIN, con una línea: “Jerarquía: SUPER_ADMIN hereda de ADMIN; Contador, Vendedor y Almacenista son roles especializados no comparables.”\n\nBloque “Reglas del negocio” (card-accent): “12 reglas identificadas (RN1–RN12), entre ellas: correlativo único de factura (RN1), unicidad de SKU y código de barras (RN2), bloqueo de stock negativo (RN5), límite de descuento por vendedor (RN6), anulación con restauración de stock (RN7) y auditoría de toda operación (RN8).”\n\nDerecha (imagen): `assets/d01_cun.png` (Diagrama de casos de uso del negocio) en tarjeta con caption: “Fig. 1 — Diagrama de Casos de Uso del Negocio (8 CUN)”.\n\npage-mark “05 / 18”."
+    },
+    {
+      "title": "Casos de uso del sistema",
+      "layout": "split-text-image",
+      "output_path": "/home/z/my-project/download/slides/slide_06.html",
+      "task_brief": "Sección 03 — Visión del producto.\n\nIzquierda (texto): título “3 · Casos de uso del sistema” y subtítulo “17 CU agrupados en 10 módulos”.\n\nLista compacta de los 4 CU críticos (cada uno con icono Material y una línea):\n  - lock — Autenticar usuario (seguridad, transversal)\n  - shopping_cart — Registrar venta (POS, transacción atómica)\n  - inventory_2 — Gestionar productos (CRUD + unicidad de barcode)\n  - undo — Anular venta (restauración transaccional de stock)\n\nPequeña nota: “Inclusiones: Registrar venta «include» Verificar stock, Actualizar inventario y Generar factura A4. Imprimir factura «extend» Consultar histórico.”\n\nDerecha (imagen): `assets/d05_cu_sistema.png` en tarjeta con caption: “Fig. 2 — Diagrama de Casos de Uso del sistema (5 actores, 17 CU)”.\n\npage-mark “06 / 18”."
+    },
+    {
+      "title": "Roles y permisos",
+      "layout": "comparison",
+      "output_path": "/home/z/my-project/download/slides/slide_07.html",
+      "task_brief": "Tabla de permisos (matriz RBAC resumida).\n\nTítulo: “Roles y matriz de permisos” · subtítulo: “5 roles jerárquicos · 19 permisos · denegación con HTTP 403”.\n\nTabla .kv con cabecera: Permiso | SUPER_ADMIN | ADMIN | CONTADOR | VENDEDOR | ALMACENISTA (marca con ✓ en azul fuerte donde se concede, — en gris donde se deniega).\n\nFilas (10 relevantes):\n  Panel financiero | ✓ | ✓ | ✓ | — | —\n  Acceso al POS | ✓ | ✓ | — | ✓ | —\n  Anular ventas | ✓ | ✓ | — | — | —\n  Ver precio de costo | ✓ | ✓ | ✓ | — | ✓\n  Eliminar definitivamente productos | ✓ | — | — | — | —\n  Registrar movimientos de stock | ✓ | ✓ | — | — | ✓\n  Gestionar usuarios | ✓ | ✓ | — | — | —\n  Consultar auditoría | ✓ | ✓ | — | — | —\n  Borrar log de auditoría | ✓ | — | — | — | —\n  Asignar rol SUPER_ADMIN | ✓ | — | — | — | —\n\nNota a pie: “Implementado en src/lib/permissions.ts con matriz PERMISSIONS y helper can(session, permiso).”\n\npage-mark “07 / 18”."
+    },
+    {
+      "title": "Requisitos no funcionales",
+      "layout": "stats",
+      "output_path": "/home/z/my-project/download/slides/slide_08.html",
+      "task_brief": "Requisitos no funcionales clave, presentados como 6 tarjetas (bento grid 3×2).\n\nTítulo: “Requisitos no funcionales” · subtítulo: “20 RNF · 8 categorías”.\n\nCada tarjeta: icono Material grande (color primary), título y una línea descriptiva.\n  - security (verde) — Seguridad: bcrypt + NextAuth + bloqueo tras 5 intentos\n  - bolt (azul) — Eficiencia: índices en BD + caché cliente 30 s + WebSocket sin sondeo\n  - verified (amarillo) — Fiabilidad: transacción atómica de venta y anulación + auditoría\n  - code (azul) — Soporte: TypeScript + ESLint + estructura modular por rutas\n  - sell (verde) — Restricciones: aplicación Next.js única · Prisma ORM · SQLite\n  - school (amarillo) — Estándares: UML 2.5 · Proceso Unificado · método UCP\n\nNota a pie: “Licencias: 100 % open source (MIT, Apache 2.0) — sin costos de licenciamiento.”\n\npage-mark “08 / 18”."
+    },
+    {
+      "title": "Arquitectura",
+      "layout": "split-text-image",
+      "output_path": "/home/z/my-project/download/slides/slide_09.html",
+      "task_brief": "Sección 04 — Arquitectura y diseño.\n\nIzquierda (texto): título “4 · Arquitectura” y subtítulo “Aplicación Next.js monolítica en capas”.\n\nPárrafo: Frontend y backend conviven en una sola aplicación Next.js: los componentes React (vista) invocan a los Route Handlers (controladores) bajo /api, que validan con Zod, aplican RBAC + auditoría y operan sobre SQLite a través del ORM Prisma (modelo). Un servidor socket.io complementa la difusión de notificaciones en tiempo real.\n\nTres tarjetas verticales pequeñas (capas):\n  - VISTA — React 19 + TanStack Query + shadcn/ui + Tailwind + Recharts\n  - API — Route Handlers Next.js + NextAuth + Zod + permissions\n  - DATOS — Prisma ORM · SQLite (db/custom.db)\n\nNota: “Proxy inverso Caddy (puerto 81) · notificaciones socket.io en :3003/:3004”.\n\nDerecha (imagen): `assets/d06_paquetes.png` en tarjeta con caption: “Fig. 3 — Diagrama de paquetes del sistema”.\n\npage-mark “09 / 18”."
+    },
+    {
+      "title": "Transacción de venta (diseño)",
+      "layout": "split-text-image",
+      "output_path": "/home/z/my-project/download/slides/slide_10.html",
+      "task_brief": "Zoom al CU crítico Registrar venta.\n\nIzquierda (texto): título “CU Registrar venta — diseño” y subtítulo “Transacción atómica de 4 escrituras”.\n\nLista numerada (4 pasos en tarjetas pequeñas verticales):\n  1. Validar esquema Zod + sesión + permiso + límite de descuento del vendedor\n  2. Verificar existencia de cada ítem (salvo stock negativo permitido)\n  3. Calcular subtotales, descuento, impuesto y total; generar número de factura DH-NNNNNN\n  4. En una transacción prisma.$transaction: crear Venta + Items (snapshot) + Movimientos VENTA + incrementar correlativo\n\nBloque de cierre (card-accent verde): “Poscondición: la venta queda persistida con factura correlativa única, el inventario descontado, el movimiento y el evento de auditoría persistidos y la notificación new_sale emitida.”\n\nDerecha (imagen): `assets/d19_sec_venta_crear.png` (diagrama de secuencia) en tarjeta con caption: “Fig. 4 — Secuencia de la sección Crear (CU Registrar venta)”.\n\npage-mark “10 / 18”."
+    },
+    {
+      "title": "Modelo de datos",
+      "layout": "split-text-image",
+      "output_path": "/home/z/my-project/download/slides/slide_11.html",
+      "task_brief": "Izquierda (texto): título “Modelo de datos” y subtítulo “10 entidades · 13 relaciones · unicidades garantizadas”.\n\nLista de entidades (píldoras en flujo, 2 filas):\nUsuario · Sucursal · Categoría · Producto · Cliente · Venta · Item de venta · Movimiento stock · Log auditoría · Configuración.\n\nBloque “Unicidades” (card-accent): “email de usuario, código de sucursal, slug de categoría, SKU de producto, barcode de producto (único incluso cuando es opcional), número de factura y cuid de cada registro.”\n\nBloque “Integridad” (card): “La venta conserva instantáneos de nombre, SKU y precios de cada ítem, de modo que el cálculo del margen histórico no se altera aunque el producto cambie después.”\n\nDerecha (imagen): `assets/d24_er.png` (diagrama ER) en tarjeta con caption: “Fig. 5 — Diagrama Entidad-Relación de la base de datos”.\n\npage-mark “11 / 18”."
+    },
+    {
+      "title": "Implementación: despliegue y componentes",
+      "layout": "two-image",
+      "output_path": "/home/z/my-project/download/slides/slide_12.html",
+      "task_brief": "Sección 05 — Implementación y prototipo.\n\nTítulo: “5 · Despliegue y componentes” · subtítulo: “Topología física y módulos de software”.\n\nDos imágenes en columnas:\n  - Izquierda: `assets/d25_despliegue.png` con caption: “Fig. 6 — Despliegue: navegador + servidor Node.js (Next.js :3000 · socket.io :3003/:3004 · Caddy :81) + SQLite”.\n  - Derecha: `assets/d26_componentes.png` con caption: “Fig. 7 — Componentes: NextAuth, Zod, Prisma, TanStack Query, shadcn/ui, Recharts, React-PDF, socket.io”.\n\nNota a pie (card-accent verde): “Sin servidor de base de datos independiente: SQLite reside como archivo en el propio servidor, administrado por Prisma.”\n\npage-mark “12 / 18”."
+    },
+    {
+      "title": "Prototipo: panel y POS",
+      "layout": "two-image",
+      "output_path": "/home/z/my-project/download/slides/slide_13.html",
+      "task_brief": "Capturas del prototipo en ejecución.\n\nTítulo: “Prototipo en ejecución” · subtítulo: “Base de demostración: 2 sucursales · 4 categorías · 10 productos · 5 clientes · 6 usuarios”.\n\nDos imágenes en columnas:\n  - Izquierda: `assets/02-dashboard.png` con caption: “Panel del superadministrador: KPIs del día/mes/año, tendencia 30 días, top productos, ventas por categoría/vendedor/pago, alertas de stock bajo”.\n  - Derecha: `assets/03-pos.png` con caption: “Punto de venta: búsqueda por SKU/barcode, carrito, descuento, 4 formas de pago; producto agotado (DH-003) con botón deshabilitado”.\n\npage-mark “13 / 18”."
+    },
+    {
+      "title": "Prototipo: factura A4 y validación de barcode",
+      "layout": "two-image",
+      "output_path": "/home/z/my-project/download/slides/slide_14.html",
+      "task_brief": "Dos evidencias del prototipo.\n\nTítulo: “Factura A4 y validación de barcode” · subtítulo: “Mejoras del sistema frente al proceso manual”.\n\nDos imágenes en columnas:\n  - Izquierda: `assets/14-invoice-a4.png` con caption: “Factura A4 generada (DH-000008): empresa, número correlativo, cliente, vendedor, ítems, importes y forma de pago. Imprimible y descargable en PDF.”\n  - Derecha: `assets/15-barcode-error.png` con caption: “Validación de unicidad: el código de barras 7890001 (ya en DH-001) se rechaza con ‘Código de barras já cadastrado em outro produto’. El servidor valida aunque se sortee la interfaz.”\n\npage-mark “14 / 18”."
+    },
+    {
+      "title": "Factibilidad (UCP)",
+      "layout": "stats",
+      "output_path": "/home/z/my-project/download/slides/slide_15.html",
+      "task_brief": "Sección 06 — Validación.\n\nTítulo: “6 · Análisis de factibilidad” · subtítulo: “Método de Puntos por Casos de Uso (Karner)”.\n\nFila superior: 4 KPIs grandes (big-num) en tarjetas:\n  - 180 — UUCP sin ajustar (UAW 15 + UUCW 165)\n  - 0,935 — TCF (33,5 puntos técnicos, seguridad=5)\n  - 0,845 — ECF (18,5 puntos ambientales, requisitos estables=3)\n  - 142,2 — UCP finales\n\nDebajo, dos columnas:\n  Izquierda (card): Esfuerzo de referencia\n    - 15 h/UCP → 2 133 h ≈ 12 meses\n    - 20 h/UCP → 2 844 h ≈ 16 meses (referencia adoptada)\n    - 28 h/UCP → 3 982 h ≈ 23 meses\n\n  Derecha (card-accent verde): Conclusión\n    “Factibilidad técnica, operacional y económica demostrada: 100 % open source, curva de aprendizaje < 1 jornada y sin costos de licencia ni hardware adicional. La sobreestimación respecto al esfuerzo efectivo se debe a la alta reutilización de frameworks maduros, que el método no descuenta.”\n\npage-mark “15 / 18”."
+    },
+    {
+      "title": "Planificación temporal",
+      "layout": "split-text-image",
+      "output_path": "/home/z/my-project/download/slides/slide_16.html",
+      "task_brief": "Izquierda (texto): título “Planificación temporal” y subtítulo “Proceso Unificado · 4 fases · 4 iteraciones · 16 semanas”.\n\nLista de las 4 fases con hitos:\n  - Inicio (sem 1–2) · H1: requisitos y visión aprobados\n  - Elaboración (sem 3–7) · H2: arquitectura validada con esqueleto ejecutable\n  - Construcción (sem 8–14) · 4 iteraciones (usuarios+RBAC · productos+categorías+stock · POS+facturación+histórico · panel+notificaciones+auditoría) · H3: sistema integrado\n  - Transición (sem 15–16) · H4: producto entregado y defendido\n\nNota (card-accent): “Las pruebas se solapan con las iteraciones finales, conforme al principio del Proceso Unificado de verificar continuamente.”\n\nDerecha (imagen): `assets/d27_gantt.png` en tarjeta con caption: “Fig. 8 — Diagrama de Gantt del proyecto (curso 2024)”.\n\npage-mark “16 / 18”."
+    },
+    {
+      "title": "Resultados de las pruebas",
+      "layout": "comparison",
+      "output_path": "/home/z/my-project/download/slides/slide_17.html",
+      "task_brief": "Título: “Estrategia y resultados de pruebas” · subtítulo: “Caja blanca (McCabe) + caja negra (partición equivalente)”.\n\nDos columnas:\n\nIzquierda (card) — Caja blanca:\n  Función authorize() de src/lib/auth.ts\n  Puntos de decisión: 16 (6 if · 1 && · 4 || · 3 ternarios · 2 ??)\n  Complejidad ciclomática: C = D + 1 = 17\n  → 17 caminos independientes cubiertos.\n\nDerecha (card) — Caja negra (7 casos ejecutados):\nTabla compacta Id | Caso | Resultado\n  EC1 Autenticación exitosa — ✓ Conforme (LOGIN en auditoría)\n  EC2 Contraseña incorrecta — ✓ Conforme (FAILED_LOGIN 1/5)\n  EC3 Barcode duplicado — ✓ Conforme (rechazo 7890001)\n  EC4 Vendedor sin costo — ✓ Conforme (columnas ocultas)\n  EC5 Venta end-to-end — ✓ Conforme (DH-000009, stock 70→69)\n  EC6 Producto agotado — ✓ Conforme (botón deshabilitado)\n  EC7 Imprimir factura — ✓ Conforme (A4 DH-000008)\n\nNota a pie: “7/7 conformes — RN1, RN2, RN5, RN6, RN9 y RN11 verificadas; atomicidad transaccional confirmada.”\n\npage-mark “17 / 18”."
+    },
+    {
+      "title": "Conclusiones y cierre",
+      "layout": "closing",
+      "output_path": "/home/z/my-project/download/slides/slide_18.html",
+      "task_brief": "Cierre de la defensa.\n\nPill azul: CONCLUSIONES\nTítulo grande (font-heading, 40px): DHRICO SalesPro cumple el objetivo general del trabajo.\n\nTres conclusiones en tarjetas verticales con número grande:\n  01 Sistema web monolítico Next.js con 10 módulos, RBAC de 5 roles y auditoría completa de 12 tipos de acciones.\n  02 Las 12 reglas del negocio se implementaron y verificaron en las pruebas, incluida la unicidad del barcode y el correlativo de factura.\n  03 Factibilidad demostrada: 142,2 UCP · 7/7 pruebas conformes · 100 % open source y sin costos de licencia.\n\nFranja inferior con recomendaciones en una línea: “Migrar a PostgreSQL cuando el volumen lo requiera · ampliar con módulo de compras e informes fiscales · automatizar la suite de pruebas en CI.”\n\nBloque final centrado (card-accent verde, 28px): “Obrigado. ¿Perguntas?”\n\nLogo `assets/logo-dhrico-mark.png` pequeño a la derecha del bloque.\n\npage-mark “18 / 18”."
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Roles y permisos · DHRICO SalesPro</title>
+<link rel="stylesheet" href="global.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+  body { display:flex; justify-content:center; align-items:center; min-height:100vh; background:#e5e7eb; }
+  .perm-table { width:100%; border-collapse:collapse; font-size:13px; }
+  .perm-table th, .perm-table td { padding:9px 10px; text-align:center; border-bottom:1px solid var(--line); }
+  .perm-table th:first-child, .perm-table td:first-child { text-align:left; }
+  .perm-table th { background:var(--bg-card); color:var(--primary); font-weight:700; letter-spacing:0.02em; font-size:11px; text-transform:uppercase; }
+  .perm-table td.perm { font-weight:600; color:var(--ink); font-size:13px; }
+  .check { color:var(--primary); font-weight:800; font-size:16px; }
+  .dash { color:var(--muted); }
+  .perm-table tbody tr:nth-child(even) { background:#fafbfc; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="top-band"></div>
+
+  <!-- Header -->
+  <div style="padding:32px 56px 0 56px;">
+    <div class="flex items-center gap-3 mb-2">
+      <span class="pill pill-blue"><span class="material-icons" style="font-size:14px;">admin_panel_settings</span> Sección 03 · Visión del producto</span>
+      <span class="pill pill-muted">RBAC</span>
+    </div>
+    <h1 style="font-family:var(--font-heading); font-size:34px; font-weight:900; color:var(--primary); line-height:1.1; margin-top:6px;">Roles y matriz de permisos</h1>
+    <p style="font-size:15px; color:var(--ink-2); margin-top:4px;">5 roles jerárquicos · 19 permisos · denegación con HTTP 403</p>
+  </div>
+
+  <!-- Table -->
+  <div style="padding:14px 56px 0 56px;">
+    <table class="perm-table">
+      <thead>
+        <tr>
+          <th>Permiso</th>
+          <th>SUPER_ADMIN</th>
+          <th>ADMIN</th>
+          <th>CONTADOR</th>
+          <th>VENDEDOR</th>
+          <th>ALMACENISTA</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="perm">Panel financiero</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">—</td><td class="dash">—</td></tr>
+        <tr><td class="perm">Acceso al POS</td><td class="check">✓</td><td class="check">✓</td><td class="dash">—</td><td class="check">✓</td><td class="dash">—</td></tr>
+        <tr><td class="perm">Anular ventas</td><td class="check">✓</td><td class="check">✓</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td></tr>
+        <tr><td class="perm">Ver precio de costo</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">—</td><td class="check">✓</td></tr>
+        <tr><td class="perm">Eliminar definitivamente productos</td><td class="check">✓</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td></tr>
+        <tr><td class="perm">Registrar movimientos de stock</td><td class="check">✓</td><td class="check">✓</td><td class="dash">—</td><td class="dash">—</td><td class="check">✓</td></tr>
+        <tr><td class="perm">Gestionar usuarios</td><td class="check">✓</td><td class="check">✓</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td></tr>
+        <tr><td class="perm">Consultar auditoría</td><td class="check">✓</td><td class="check">✓</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td></tr>
+        <tr><td class="perm">Borrar log de auditoría</td><td class="check">✓</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td></tr>
+        <tr><td class="perm">Asignar rol SUPER_ADMIN</td><td class="check">✓</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Footnote -->
+  <div style="position:absolute; left:56px; right:56px; bottom:44px;">
+    <div class="card-accent" style="padding:10px 16px; font-size:13px; color:var(--ink-2);">
+      <span class="material-icons" style="font-size:16px; color:var(--green); vertical-align:-3px;">code</span>
+      Implementado en <span style="font-family:var(--font-mono); color:var(--primary); font-weight:600;">src/lib/permissions.ts</span> con matriz <span style="font-family:var(--font-mono); color:var(--primary); font-weight:600;">PERMISSIONS</span> y helper <span style="font-family:var(--font-mono); color:var(--primary); font-weight:600;">can(session, permiso)</span>.
+    </div>
+  </div>
+
+  <div class="page-mark">07 / 18</div>
+  <div class="deck-mark">DHRICO SalesPro · Defensa</div>
+</div>
+
+<aside data-notes class="hidden">
+- Cinco roles jerárquicos: SUPER_ADMIN, ADMIN, CONTADOR, VENDEDOR, ALMACENISTA, con 19 permisos totales.
+- Resaltar la separación: el VENDEDOR sólo opera el POS, el ALMACENISTA sólo toca stock, el CONTADOR sólo ve finanzas.
+- SUPER_ADMIN concentra los permisos críticos: borrar auditoría y asignar su propio rol.
+- La denegación devuelve HTTP 403 a nivel de Route Handler, antes de tocar la base de datos.
+- La matriz vive en permissions.ts y se invoca con el helper can(session, permiso).
+</aside>
+</body>
+</html>

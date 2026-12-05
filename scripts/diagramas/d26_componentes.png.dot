@@ -1,0 +1,36 @@
+digraph COMP {
+graph [fontname="DejaVu Sans", bgcolor="white", pad=0.35, nodesep=0.55, ranksep=1.1]
+node [fontname="DejaVu Sans"]
+edge [fontname="DejaVu Sans", color="#64748B", penwidth=1.25]
+  rankdir=TB;
+  nodesep=0.7; ranksep=1.0;
+  app [shape=component, style="filled", fillcolor="#E9EEF3", color="#4C6EF5", penwidth=1.6, label=<<B>DHRICO SalesPro</B><BR/><FONT POINT-SIZE="9">aplicación Next.js 16<BR/>(frontend + backend)</FONT>>, fontsize=11, fontcolor="#243447"]
+  shell [shape=component, style="filled", fillcolor="#EFF6FF", color="#4C6EF5", penwidth=1.6, label=<Shell de navegación<BR/><FONT POINT-SIZE="9">sidebar · topbar · module-router</FONT>>, fontsize=11, fontcolor="#243447"]
+  mods [shape=component, style="filled", fillcolor="#EFF6FF", color="#4C6EF5", penwidth=1.6, label=<Módulos de negocio<BR/><FONT POINT-SIZE="9">dashboard · pos · products · categories ·<BR/>sales-history · customers · stock ·<BR/>users · settings · audit</FONT>>, fontsize=11, fontcolor="#243447"]
+  routes [shape=component, style="filled", fillcolor="#FEF3C7", color="#D97706", penwidth=1.6, label=<Route Handlers (API)<BR/><FONT POINT-SIZE="9">13 endpoints REST /api/*</FONT>>, fontsize=11, fontcolor="#243447"]
+  auth [shape=component, style="filled", fillcolor="#F5F3FF", color="#7C3AED", penwidth=1.6, label=<NextAuth<BR/><FONT POINT-SIZE="9">autenticación por credenciales</FONT>>, fontsize=11, fontcolor="#243447"]
+  bc [shape=component, style="filled", fillcolor="#F5F3FF", color="#7C3AED", penwidth=1.6, label=<bcryptjs<BR/><FONT POINT-SIZE="9">cifrado de contraseñas</FONT>>, fontsize=11, fontcolor="#243447"]
+  zod [shape=component, style="filled", fillcolor="#F5F3FF", color="#7C3AED", penwidth=1.6, label=<Zod<BR/><FONT POINT-SIZE="9">validación de esquemas</FONT>>, fontsize=11, fontcolor="#243447"]
+  prisma [shape=component, style="filled", fillcolor="#F0FDF4", color="#059669", penwidth=1.6, label=<Prisma ORM<BR/><FONT POINT-SIZE="9">cliente tipado</FONT>>, fontsize=11, fontcolor="#243447"]
+  sqlite [shape=component, style="filled", fillcolor="#F1F5F9", color="#64748B", penwidth=1.6, label=<SQLite<BR/><FONT POINT-SIZE="9">db/custom.db</FONT>>, fontsize=11, fontcolor="#243447"]
+  query [shape=component, style="filled", fillcolor="#F5F3FF", color="#7C3AED", penwidth=1.6, label=<TanStack Query<BR/><FONT POINT-SIZE="9">caché de datos en cliente</FONT>>, fontsize=11, fontcolor="#243447"]
+  ui [shape=component, style="filled", fillcolor="#F5F3FF", color="#7C3AED", penwidth=1.6, label=<shadcn/ui + Tailwind<BR/><FONT POINT-SIZE="9">Radix UI · lucide-react</FONT>>, fontsize=11, fontcolor="#243447"]
+  charts [shape=component, style="filled", fillcolor="#F5F3FF", color="#7C3AED", penwidth=1.6, label=<Recharts<BR/><FONT POINT-SIZE="9">gráficos del panel</FONT>>, fontsize=11, fontcolor="#243447"]
+  pdf [shape=component, style="filled", fillcolor="#F5F3FF", color="#7C3AED", penwidth=1.6, label=<React-PDF<BR/><FONT POINT-SIZE="9">factura en PDF</FONT>>, fontsize=11, fontcolor="#243447"]
+  io [shape=component, style="filled", fillcolor="#F5F3FF", color="#7C3AED", penwidth=1.6, label=<Socket.IO<BR/><FONT POINT-SIZE="9">notificaciones en tiempo real</FONT>>, fontsize=11, fontcolor="#243447"]
+  caddy [shape=component, style="filled", fillcolor="#F1F5F9", color="#64748B", penwidth=1.6, label=<Caddy<BR/><FONT POINT-SIZE="9">proxy inverso</FONT>>, fontsize=11, fontcolor="#243447"]
+  app -> shell [label="«use»", fontsize=9, fontcolor="#64748B"];
+  app -> mods [label="«use»", fontsize=9, fontcolor="#64748B"];
+  app -> routes [label="«use»", fontsize=9, fontcolor="#64748B"];
+  app -> query [label="«use»", fontsize=9, fontcolor="#64748B"];
+  app -> ui [label="«use»", fontsize=9, fontcolor="#64748B"];
+  routes -> auth [label="«use»", fontsize=9, fontcolor="#64748B"];
+  routes -> zod [label="«use»", fontsize=9, fontcolor="#64748B"];
+  auth -> bc [label="«use»", fontsize=9, fontcolor="#64748B"];
+  routes -> prisma [label="«use»", fontsize=9, fontcolor="#64748B"];
+  prisma -> sqlite [label="«use»", fontsize=9, fontcolor="#64748B", arrowhead=crow];
+  mods -> charts [label="«use»", fontsize=9, fontcolor="#64748B", constraint=false];
+  mods -> pdf [label="«use»", fontsize=9, fontcolor="#64748B", constraint=false];
+  app -> io [label="«use»", fontsize=9, fontcolor="#64748B", constraint=false];
+  caddy -> app [label="  proxy inverso (puerto 81)  ", fontsize=9.5, fontcolor="#243447"];
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Despliegue y componentes · DHRICO SalesPro</title>
+<link rel="stylesheet" href="global.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+  body { display:flex; justify-content:center; align-items:center; min-height:100vh; background:#e5e7eb; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="top-band"></div>
+
+  <!-- Header -->
+  <div style="padding:28px 56px 0 56px;">
+    <div class="flex items-center gap-3 mb-2">
+      <span class="pill pill-blue"><span class="material-icons" style="font-size:14px;">dns</span> Sección 05 · Implementación y prototipo</span>
+    </div>
+    <h1 style="font-family:var(--font-heading); font-size:28px; font-weight:900; color:var(--primary); line-height:1.1;">5 · Despliegue y componentes</h1>
+    <p style="font-size:14px; color:var(--ink-2); margin-top:4px;">Topología física y módulos de software</p>
+  </div>
+
+  <!-- Two images -->
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; padding:18px 56px 0 56px;">
+    <div class="card" style="background:#fff; border:1px solid var(--line); padding:12px; box-shadow:var(--shadow-card);">
+      <img src="assets/d25_despliegue.png" alt="Diagrama de despliegue" style="width:100%; height:340px; object-fit:contain; border-radius:6px;">
+      <p style="font-size:11.5px; color:var(--muted); margin-top:6px; text-align:center; line-height:1.4;">Fig. 6 — Despliegue: navegador + servidor Node.js (Next.js :3000 · socket.io :3003/:3004 · Caddy :81) + SQLite</p>
+    </div>
+    <div class="card" style="background:#fff; border:1px solid var(--line); padding:12px; box-shadow:var(--shadow-card);">
+      <img src="assets/d26_componentes.png" alt="Diagrama de componentes" style="width:100%; height:340px; object-fit:contain; border-radius:6px;">
+      <p style="font-size:11.5px; color:var(--muted); margin-top:6px; text-align:center; line-height:1.4;">Fig. 7 — Componentes: NextAuth, Zod, Prisma, TanStack Query, shadcn/ui, Recharts, React-PDF, socket.io</p>
+    </div>
+  </div>
+
+  <!-- Footnote -->
+  <div style="position:absolute; left:56px; right:56px; bottom:48px;">
+    <div class="card-accent" style="padding:10px 16px; font-size:13px; color:var(--ink-2); line-height:1.45;">
+      <span class="material-icons" style="font-size:16px; color:var(--green); vertical-align:-3px;">storage</span>
+      Sin servidor de base de datos independiente: SQLite reside como archivo en el propio servidor, administrado por Prisma.
+    </div>
+  </div>
+
+  <div class="page-mark">12 / 18</div>
+  <div class="deck-mark">DHRICO SalesPro · Defensa</div>
+</div>
+
+<aside data-notes class="hidden">
+- El diagrama de despliegue muestra el navegador accediendo por Caddy en el puerto 81 al servidor Node.js.
+- Next.js escucha en :3000 y socket.io en :3003 y :3004 para notificaciones en tiempo real.
+- SQLite vive como archivo en el propio servidor, gestionado por Prisma: sin servidor de base de datos independiente.
+- El diagrama de componentes lista las piezas clave: NextAuth, Zod, Prisma, TanStack Query, shadcn/ui, Recharts, React-PDF y socket.io.
+- Conclusión: topología sencilla, todo open source, desplegable en un único servidor.
+</aside>
+</body>
+</html>

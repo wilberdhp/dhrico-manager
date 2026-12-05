@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { border-color: theme('colors.border'); }
+  body {
+    background-color: theme('colors.background');
+    color: theme('colors.foreground');
+  }
+}
+
+/* Brazilian flag gradient utilities */
+.bg-br-gradient {
+  background: linear-gradient(135deg, #009739 0%, #002776 100%);
+}
+.bg-br-gradient-warm {
+  background: linear-gradient(135deg, #009739 0%, #FEDD00 100%);
+}
+.text-br-gradient {
+  background: linear-gradient(135deg, #009739 0%, #002776 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Custom scrollbar */
+.scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(0, 39, 118, 0.25); border-radius: 4px; }
+.scrollbar-thin::-webkit-scrollbar-thumb:hover { background: rgba(0, 39, 118, 0.45); }
+.sidebar-scroll::-webkit-scrollbar { width: 6px; }
+.sidebar-scroll::-webkit-scrollbar-thumb { background: rgba(254, 221, 0, 0.3); border-radius: 4px; }
+
+.card-hover { transition: all 0.2s ease; }
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -10px rgba(0, 39, 118, 0.25);
+}
+
+/* Invoice A4 styles */
+.invoice-page {
+  background: #f1f5f9;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+.invoice-sheet {
+  width: 210mm;
+  min-height: 297mm;
+  background: white;
+  padding: 20mm;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+@media print {
+  .invoice-page {
+    background: white !important;
+    padding: 0 !important;
+  }
+  .invoice-sheet {
+    box-shadow: none !important;
+    width: 100% !important;
+    min-height: auto !important;
+    padding: 0 !important;
+  }
+}

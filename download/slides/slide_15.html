@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Factibilidad (UCP) · DHRICO SalesPro</title>
+<link rel="stylesheet" href="global.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+  .slide-root { width:1280px; height:720px; background:var(--bg); color:var(--ink); position:relative; overflow:hidden; font-family:var(--font-body); }
+  .h-title { font-family:var(--font-heading); }
+  .kpi-card { background:var(--bg-card); border-radius:var(--r-md); padding:16px 18px; box-shadow:var(--shadow-soft); border-top:3px solid var(--primary); }
+  .kpi-num { font-family:var(--font-num); font-weight:800; color:var(--primary); font-size:42px; line-height:1; }
+  .kpi-label { font-size:11px; font-weight:600; color:var(--muted); letter-spacing:0.06em; text-transform:uppercase; margin-top:8px; }
+  .kpi-sub { font-size:12px; color:var(--ink-2); margin-top:4px; line-height:1.35; }
+  .col-card { border-radius:var(--r-md); padding:18px 22px; height:100%; }
+  .col-card.card { background:var(--bg-card); }
+  .row-line { display:flex; justify-content:space-between; align-items:baseline; padding:7px 0; border-bottom:1px dashed var(--line); font-size:13px; }
+  .row-line:last-child { border-bottom:none; }
+  .row-line .lab { color:var(--ink-2); }
+  .row-line .val { font-family:var(--font-num); font-weight:700; color:var(--primary); }
+</style>
+</head>
+<body>
+<div class="slide-root">
+  <div class="top-band"></div>
+
+  <!-- Header -->
+  <div style="padding:30px 56px 0 56px;">
+    <span class="pill pill-blue"><span class="material-icons" style="font-size:14px;">analytics</span>Sección 06 · Validación</span>
+    <h1 class="h-title" style="font-size:32px; color:var(--primary); margin-top:8px; line-height:1.15;">6 · Análisis de factibilidad</h1>
+    <p style="font-size:15px; color:var(--ink-2); margin-top:4px;">Método de Puntos por Casos de Uso (Karner)</p>
+  </div>
+
+  <!-- KPIs row -->
+  <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:14px; padding:16px 56px 0 56px;">
+    <div class="kpi-card">
+      <div class="kpi-num">180</div>
+      <div class="kpi-label">UUCP sin ajustar</div>
+      <div class="kpi-sub">UAW 15 + UUCW 165</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-num">0,935</div>
+      <div class="kpi-label">TCF</div>
+      <div class="kpi-sub">33,5 puntos técnicos · seguridad = 5</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-num">0,845</div>
+      <div class="kpi-label">ECF</div>
+      <div class="kpi-sub">18,5 puntos ambientales · req. estables = 3</div>
+    </div>
+    <div class="kpi-card" style="border-top-color:var(--green);">
+      <div class="kpi-num" style="color:var(--green-2);">142,2</div>
+      <div class="kpi-label">UCP finales</div>
+      <div class="kpi-sub">UUCP × TCF × ECF</div>
+    </div>
+  </div>
+
+  <!-- Two columns -->
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px; padding:18px 56px 0 56px;">
+    <div class="col-card card">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
+        <span class="material-icons" style="color:var(--primary); font-size:20px;">schedule</span>
+        <h3 style="font-family:var(--font-heading); font-size:16px; color:var(--primary);">Esfuerzo de referencia</h3>
+      </div>
+      <div class="row-line"><span class="lab">15 h/UCP → 2 133 h</span><span class="val">≈ 12 meses</span></div>
+      <div class="row-line"><span class="lab">20 h/UCP → 2 844 h</span><span class="val" style="color:var(--green-2);">≈ 16 meses (adoptada)</span></div>
+      <div class="row-line"><span class="lab">28 h/UCP → 3 982 h</span><span class="val">≈ 23 meses</span></div>
+    </div>
+    <div class="col-card card-accent">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+        <span class="material-icons" style="color:var(--green); font-size:20px;">check_circle</span>
+        <h3 style="font-family:var(--font-heading); font-size:16px; color:var(--green-2);">Conclusión</h3>
+      </div>
+      <p style="font-size:12.5px; color:var(--ink-2); line-height:1.5;">
+        Factibilidad técnica, operacional y económica demostrada: 100 % open source, curva de aprendizaje &lt; 1 jornada y sin costos de licencia ni hardware adicional. La sobreestimación respecto al esfuerzo efectivo se debe a la alta reutilización de frameworks maduros, que el método no descuenta.
+      </p>
+    </div>
+  </div>
+
+  <div class="page-mark">15 / 18</div>
+  <div class="deck-mark">DHRICO SalesPro · Defensa</div>
+</div>
+
+<aside data-notes class="hidden">
+- Sección 06, validación: análisis de factibilidad con el método de Puntos por Casos de Uso de Karner.
+- Cuatro KPIs arriba: 180 UUCP sin ajustar (UAW 15 + UUCW 165), TCF 0,935, ECF 0,845 y 142,2 UCP finales.
+- Esfuerzo de referencia: 15 h/UCP ≈ 12 meses, 20 h/UCP ≈ 16 meses (adoptada) y 28 h/UCP ≈ 23 meses.
+- Conclusión: factibilidad técnica, operacional y económica demostrada — 100 % open source, curva de aprendizaje menor a una jornada, sin costos de licencia ni hardware.
+- Explicar que la sobreestimación viene de la reutilización de frameworks maduros, que el método no descuenta.
+</aside>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Requisitos no funcionales · DHRICO SalesPro</title>
+<link rel="stylesheet" href="global.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+  body { display:flex; justify-content:center; align-items:center; min-height:100vh; background:#e5e7eb; }
+  .rnf-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; }
+  .rnf-card { background:var(--bg-card); border-radius:var(--r-md); padding:18px 20px; box-shadow:var(--shadow-soft); border-top:3px solid var(--line); position:relative; }
+  .rnf-card.green { border-top-color:var(--green); }
+  .rnf-card.blue  { border-top-color:var(--primary); }
+  .rnf-card.amber { border-top-color:var(--accent-2); }
+  .rnf-icon { font-size:34px !important; }
+  .rnf-icon.green { color:var(--green); }
+  .rnf-icon.blue  { color:var(--primary); }
+  .rnf-icon.amber { color:var(--accent-2); }
+  .rnf-title { font-family:var(--font-heading); font-weight:700; color:var(--ink); font-size:17px; margin-top:6px; }
+  .rnf-desc  { font-size:13px; color:var(--ink-2); margin-top:4px; line-height:1.45; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="top-band"></div>
+
+  <!-- Header -->
+  <div style="padding:30px 56px 0 56px;">
+    <div class="flex items-center gap-3 mb-2">
+      <span class="pill pill-blue"><span class="material-icons" style="font-size:14px;">tune</span> Sección 03 · Visión del producto</span>
+    </div>
+    <h1 style="font-family:var(--font-heading); font-size:34px; font-weight:900; color:var(--primary); line-height:1.1;">Requisitos no funcionales</h1>
+    <p style="font-size:15px; color:var(--ink-2); margin-top:4px;">20 RNF · 8 categorías</p>
+  </div>
+
+  <!-- Bento grid -->
+  <div style="padding:22px 56px 0 56px;">
+    <div class="rnf-grid">
+      <div class="rnf-card green">
+        <span class="material-icons rnf-icon green">security</span>
+        <div class="rnf-title">Seguridad</div>
+        <div class="rnf-desc">bcrypt + NextAuth + bloqueo tras 5 intentos</div>
+      </div>
+      <div class="rnf-card blue">
+        <span class="material-icons rnf-icon blue">bolt</span>
+        <div class="rnf-title">Eficiencia</div>
+        <div class="rnf-desc">índices en BD + caché cliente 30 s + WebSocket sin sondeo</div>
+      </div>
+      <div class="rnf-card amber">
+        <span class="material-icons rnf-icon amber">verified</span>
+        <div class="rnf-title">Fiabilidad</div>
+        <div class="rnf-desc">transacción atómica de venta y anulación + auditoría</div>
+      </div>
+      <div class="rnf-card blue">
+        <span class="material-icons rnf-icon blue">code</span>
+        <div class="rnf-title">Soporte</div>
+        <div class="rnf-desc">TypeScript + ESLint + estructura modular por rutas</div>
+      </div>
+      <div class="rnf-card green">
+        <span class="material-icons rnf-icon green">sell</span>
+        <div class="rnf-title">Restricciones</div>
+        <div class="rnf-desc">aplicación Next.js única · Prisma ORM · SQLite</div>
+      </div>
+      <div class="rnf-card amber">
+        <span class="material-icons rnf-icon amber">school</span>
+        <div class="rnf-title">Estándares</div>
+        <div class="rnf-desc">UML 2.5 · Proceso Unificado · método UCP</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footnote -->
+  <div style="position:absolute; left:56px; right:56px; bottom:44px;">
+    <div class="card-accent" style="padding:10px 16px; font-size:13px; color:var(--ink-2);">
+      <span class="material-icons" style="font-size:16px; color:var(--green); vertical-align:-3px;">savings</span>
+      Licencias: 100 % open source (MIT, Apache 2.0) — sin costos de licenciamiento.
+    </div>
+  </div>
+
+  <div class="page-mark">08 / 18</div>
+  <div class="deck-mark">DHRICO SalesPro · Defensa</div>
+</div>
+
+<aside data-notes class="hidden">
+- Veinte requisitos no funcionales organizados en ocho categorías; aquí se muestran las seis más representativas.
+- Seguridad con bcrypt, NextAuth y bloqueo de cuenta tras cinco intentos fallidos.
+- Eficiencia: índices en la base de datos, caché de cliente de 30 segundos y WebSocket sin sondeo para notificaciones.
+- Fiabilidad basada en transacciones atómicas y auditoría persistente.
+- Recordar la nota final: pila 100 % open source, sin costos de licenciamiento.
+</aside>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Factura A4 y validación de barcode · DHRICO SalesPro</title>
+<link rel="stylesheet" href="global.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+  .slide-root { width:1280px; height:720px; background:var(--bg); color:var(--ink); position:relative; overflow:hidden; font-family:var(--font-body); }
+  .h-title { font-family:var(--font-heading); }
+  .img-card { background:#fff; border:1px solid var(--line); border-radius:var(--r-md); box-shadow:var(--shadow-card); padding:10px; display:flex; flex-direction:column; height:100%; }
+  .img-card img { width:100%; height:360px; object-fit:contain; object-position:top center; border-radius:6px; background:#f8fafc; }
+  .caption { font-size:12px; color:var(--muted); line-height:1.45; margin-top:10px; }
+</style>
+</head>
+<body>
+<div class="slide-root">
+  <div class="top-band"></div>
+
+  <!-- Header -->
+  <div style="padding:34px 56px 0 56px;">
+    <span class="pill pill-amber"><span class="material-icons" style="font-size:14px;">play_circle</span>Sección 05 · Implementación y prototipo</span>
+    <h1 class="h-title" style="font-size:34px; color:var(--primary); margin-top:10px; line-height:1.15;">Factura A4 y validación de barcode</h1>
+    <p style="font-size:16px; color:var(--ink-2); margin-top:6px;">Mejoras del sistema frente al proceso manual</p>
+  </div>
+
+  <!-- Two image columns -->
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:22px; padding:18px 56px 0 56px;">
+    <!-- Left -->
+    <div class="img-card">
+      <img src="assets/14-invoice-a4.png" alt="Factura A4 generada">
+      <p class="caption">
+        <strong style="color:var(--ink-2);">Factura A4 generada (DH-000008):</strong> empresa, número correlativo, cliente, vendedor, ítems, importes y forma de pago. Imprimible y descargable en PDF.
+      </p>
+    </div>
+    <!-- Right -->
+    <div class="img-card">
+      <img src="assets/15-barcode-error.png" alt="Validación de unicidad de barcode">
+      <p class="caption">
+        <strong style="color:var(--ink-2);">Validación de unicidad:</strong> el código de barras 7890001 (ya en DH-001) se rechaza con “Código de barras já cadastrado em outro produto”. El servidor valida aunque se sortee la interfaz.
+      </p>
+    </div>
+  </div>
+
+  <!-- Footer note -->
+  <div style="position:absolute; left:56px; right:56px; bottom:52px; display:flex; align-items:center; gap:10px;">
+    <span class="material-icons" style="color:var(--green); font-size:18px;">task_alt</span>
+    <p style="font-size:13px; color:var(--ink-2);">
+      La factura correlativa (RN1) y la unicidad del barcode (RN2) — antes dispersas o inexistentes — quedan ahora garantizadas por validación de servidor, no solo por la interfaz.
+    </p>
+  </div>
+
+  <div class="page-mark">14 / 18</div>
+  <div class="deck-mark">DHRICO SalesPro · Defensa</div>
+</div>
+
+<aside data-notes class="hidden">
+- Mostrar dos evidencias del prototipo que resuelven dolores del proceso manual.
+- A la izquierda, la factura A4 DH-000008: empresa, número correlativo, cliente, vendedor, ítems, importes y forma de pago; imprimible y descargable en PDF.
+- A la derecha, la validación de unicidad del barcode: el código 7890001 ya existe en DH-001 y se rechaza con mensaje en portugués.
+- Subrayar que la validación ocurre en el servidor, así que se aplica aunque se sortee la interfaz — cumplimiento de RN1 y RN2.
+- Conectar con el slide anterior: aquí se demuestra el cierre del ciclo de venta.
+</aside>
+</body>
+</html>

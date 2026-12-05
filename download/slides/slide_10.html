@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Transacción de venta (diseño) · DHRICO SalesPro</title>
+<link rel="stylesheet" href="global.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+  body { display:flex; justify-content:center; align-items:center; min-height:100vh; background:#e5e7eb; }
+  .step { display:flex; gap:12px; align-items:flex-start; background:var(--bg-card); border-radius:var(--r-md); padding:10px 14px; border-left:3px solid var(--primary); }
+  .step-num { font-family:var(--font-num); font-weight:800; color:var(--primary); font-size:22px; line-height:1; min-width:28px; }
+  .step-body { font-size:12.5px; color:var(--ink); line-height:1.45; }
+  .step-body b { color:var(--primary); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="top-band"></div>
+
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap:28px; padding:30px 56px 0 56px; height:calc(720px - 60px);">
+
+    <!-- Left column -->
+    <div style="display:flex; flex-direction:column;">
+      <span class="pill pill-blue" style="align-self:flex-start;"><span class="material-icons" style="font-size:14px;">shopping_cart</span> CU crítico</span>
+      <h1 style="font-family:var(--font-heading); font-size:27px; font-weight:900; color:var(--primary); line-height:1.1; margin-top:8px;">CU Registrar venta — diseño</h1>
+      <p style="font-size:14px; color:var(--ink-2); margin-top:4px;">Transacción atómica de 4 escrituras</p>
+
+      <div style="display:flex; flex-direction:column; gap:8px; margin-top:14px;">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">Validar esquema <b>Zod</b> + sesión + permiso + límite de descuento del vendedor</div>
+        </div>
+        <div class="step" style="border-left-color:var(--green);">
+          <div class="step-num" style="color:var(--green-2);">2</div>
+          <div class="step-body">Verificar existencia de cada ítem (salvo <b>stock negativo permitido</b>)</div>
+        </div>
+        <div class="step" style="border-left-color:var(--accent-2);">
+          <div class="step-num" style="color:#8a6b00;">3</div>
+          <div class="step-body">Calcular subtotales, descuento, impuesto y total; generar número de factura <b>DH-NNNNNN</b></div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">En una transacción <b>prisma.$transaction</b>: crear Venta + Items (snapshot) + Movimientos VENTA + incrementar correlativo</div>
+        </div>
+      </div>
+
+      <div class="card-accent" style="margin-top:12px; padding:10px 14px; font-size:12.5px; color:var(--ink-2); line-height:1.45;">
+        <span style="font-weight:700; color:var(--green-2);">Poscondición:</span> la venta queda persistida con factura correlativa única, el inventario descontado, el movimiento y el evento de auditoría persistidos y la notificación <span style="font-family:var(--font-mono); color:var(--primary); font-weight:600;">new_sale</span> emitida.
+      </div>
+    </div>
+
+    <!-- Right column -->
+    <div style="display:flex; flex-direction:column; justify-content:center;">
+      <div class="card" style="background:#fff; border:1px solid var(--line); padding:14px; box-shadow:var(--shadow-card);">
+        <img src="assets/d19_sec_venta_crear.png" alt="Diagrama de secuencia de la sección Crear" style="width:100%; height:460px; object-fit:contain; border-radius:6px;">
+        <p style="font-size:12px; color:var(--muted); margin-top:8px; text-align:center;">Fig. 4 — Secuencia de la sección Crear (CU Registrar venta)</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="page-mark">10 / 18</div>
+  <div class="deck-mark">DHRICO SalesPro · Defensa</div>
+</div>
+
+<aside data-notes class="hidden">
+- El CU Registrar venta es el más crítico: cuatro escrituras en una sola transacción Prisma.
+- Paso 1: validación con Zod, sesión, permiso y límite de descuento del vendedor.
+- Paso 2: verificación de existencia salvo el caso permitido de stock negativo.
+- Paso 3: cálculo de subtotales, descuento, impuesto y generación del correlativo DH-NNNNNN.
+- Paso 4: dentro de prisma.$transaction se crea la venta, los ítems snapshot, el movimiento y se incrementa el correlativo, garantizando atomicidad.
+</aside>
+</body>
+</html>

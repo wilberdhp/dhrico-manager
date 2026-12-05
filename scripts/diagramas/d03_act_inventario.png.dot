@@ -1,0 +1,27 @@
+digraph ACT2 {
+graph [fontname="DejaVu Sans", bgcolor="white", pad=0.35, nodesep=0.45, ranksep=1.0]
+node [fontname="DejaVu Sans"]
+edge [fontname="DejaVu Sans", color="#64748B", penwidth=1.25]
+  rankdir=TB;
+  nodesep=0.5; ranksep=0.55;
+  i [shape=circle, style=filled, fillcolor="#243447", label="", width=0.18]
+  f [shape=doublecircle, style=filled, fillcolor="#243447", label="", width=0.22]
+  b1 [shape=box, style="rounded,filled", fillcolor="#F0FDF4", color="#059669", penwidth=1.5, label="Almacenista recibe la\nmercancía del proveedor", fontcolor="#243447", fontsize=10.5]
+  b2 [shape=box, style="rounded,filled", fillcolor="#F0FDF4", color="#059669", penwidth=1.5, label="Almacenista cuenta la\nmercancía y la compara\ncon la nota de compra", fontcolor="#243447", fontsize=10.5]
+  e1 [shape=diamond, style=filled, fillcolor="#FEF3C7", color="#D97706", penwidth=1.4, label="¿Coincide\nla cantidad?", fontsize=10]
+  b3 [shape=box, style="rounded,filled", fillcolor="#F0FDF4", color="#059669", penwidth=1.5, label="Informar la discrepancia\nal administrador", fontcolor="#243447", fontsize=10.5]
+  b4 [shape=box, style="rounded,filled", fillcolor="#F0FDF4", color="#059669", penwidth=1.5, label="Almacenista registra la\nentrada en el kardex", fontcolor="#243447", fontsize=10.5]
+  b5 [shape=box, style="rounded,filled", fillcolor="#F0FDF4", color="#059669", penwidth=1.5, label="Almacenista revisa las\nexistencias de cada producto", fontcolor="#243447", fontsize=10.5]
+  e2 [shape=diamond, style=filled, fillcolor="#FEF3C7", color="#D97706", penwidth=1.4, label="¿Stock ≤\nmínimo?", fontsize=10]
+  b6 [shape=box, style="rounded,filled", fillcolor="#F0FDF4", color="#059669", penwidth=1.5, label="Almacenista informa a la\nadministración la necesidad\nde reposición", fontcolor="#243447", fontsize=10.5]
+  b7 [shape=box, style="rounded,filled", fillcolor="#F5F3FF", color="#7C3AED", penwidth=1.5, label="Contador valora y concilia\nel inventario con las\nventas del libro", fontcolor="#243447", fontsize=10.5]
+  i -> b1 -> b2 -> e1
+  e1 -> b3 [label="No"]
+  b3 -> f
+  e1 -> b4 [label="Sí"]
+  b4 -> b5 -> e2
+  e2 -> b6 [label="Sí"]
+  e2 -> b7 [label="No"]
+  b6 -> b7
+  b7 -> f
+}

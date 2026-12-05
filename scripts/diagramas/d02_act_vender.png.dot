@@ -1,0 +1,29 @@
+digraph ACT1 {
+graph [fontname="DejaVu Sans", bgcolor="white", pad=0.35, nodesep=0.45, ranksep=1.0]
+node [fontname="DejaVu Sans"]
+edge [fontname="DejaVu Sans", color="#64748B", penwidth=1.25]
+  rankdir=TB;
+  nodesep=0.5; ranksep=0.55;
+  i [shape=circle, style=filled, fillcolor="#243447", label="", width=0.18]
+  f [shape=doublecircle, style=filled, fillcolor="#243447", label="", width=0.22]
+  a1 [shape=box, style="rounded,filled", fillcolor="#FEF2F2", color="#B91C1C", penwidth=1.5, label="Cliente selecciona\nlos productos", fontcolor="#243447", fontsize=10.5]
+  a2 [shape=box, style="rounded,filled", fillcolor="#E9EEF3", color="#4C6EF5", penwidth=1.5, label="Vendedor consulta la\ndisponibilidad en el\nregistro manual", fontcolor="#243447", fontsize=10.5]
+  d1 [shape=diamond, style=filled, fillcolor="#FEF3C7", color="#D97706", penwidth=1.4, label="¿Disponible\ny con stock?", fontsize=10]
+  a3 [shape=box, style="rounded,filled", fillcolor="#E9EEF3", color="#4C6EF5", penwidth=1.5, label="Ofrecer producto\nalternativo al cliente", fontcolor="#243447", fontsize=10.5]
+  a4 [shape=box, style="rounded,filled", fillcolor="#E9EEF3", color="#4C6EF5", penwidth=1.5, label="Vendedor calcula el total,\naplica el descuento permitido\ny cobra el pago", fontcolor="#243447", fontsize=10.5]
+  a5 [shape=box, style="rounded,filled", fillcolor="#E9EEF3", color="#4C6EF5", penwidth=1.5, label="Vendedor emite la factura\nmanual (papel)", fontcolor="#243447", fontsize=10.5]
+  a6 [shape=box, style="rounded,filled", fillcolor="#E9EEF3", color="#4C6EF5", penwidth=1.5, label="Vendedor anota la venta\nen el libro de ventas", fontcolor="#243447", fontsize=10.5]
+  a7 [shape=box, style="rounded,filled", fillcolor="#E9EEF3", color="#4C6EF5", penwidth=1.5, label="Vendedor entrega los\nproductos al cliente", fontcolor="#243447", fontsize=10.5]
+  a8 [shape=box, style="rounded,filled", fillcolor="#F0FDF4", color="#059669", penwidth=1.5, label="Almacenista descuenta las\nexistencias en el kardex", fontcolor="#243447", fontsize=10.5]
+  a9 [shape=box, style="rounded,filled", fillcolor="#F0FDF4", color="#059669", penwidth=1.5, label="Almacenista verifica el\nmínimo de stock", fontcolor="#243447", fontsize=10.5]
+  d2 [shape=diamond, style=filled, fillcolor="#FEF3C7", color="#D97706", penwidth=1.4, label="¿Stock ≤\nmínimo?", fontsize=10]
+  a10 [shape=box, style="rounded,filled", fillcolor="#F0FDF4", color="#059669", penwidth=1.5, label="Almacenista avisa a la\nadministración para reponer", fontcolor="#243447", fontsize=10.5]
+  i -> a1 -> a2 -> d1
+  d1 -> a3 [label="No"]
+  a3 -> f
+  d1 -> a4 [label="Sí"]
+  a4 -> a5 -> a6 -> a7 -> a8 -> a9 -> d2
+  d2 -> a10 [label="Sí"]
+  a10 -> f
+  d2 -> f [label="No"]
+}

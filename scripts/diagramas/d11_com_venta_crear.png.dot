@@ -1,0 +1,24 @@
+digraph CM1 {
+graph [fontname="DejaVu Sans", bgcolor="white", pad=0.35, nodesep=0.5, ranksep=0.9]
+node [fontname="DejaVu Sans"]
+edge [fontname="DejaVu Sans", color="#64748B", penwidth=1.25]
+  rankdir=TB;
+  nodesep=0.6; ranksep=0.9;
+  a [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#4C6EF5"><TR><TD BGCOLOR="#EFF6FF"><U><B>vendedor : Vendedor</B></U></TD></TR></TABLE>>]
+  v [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#4C6EF5"><TR><TD BGCOLOR="#EFF6FF"><U><B>vista : VistaPOS</B></U></TD></TR></TABLE>>]
+  c [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#4C6EF5"><TR><TD BGCOLOR="#EFF6FF"><U><B>control : ControladorVentas</B></U></TD></TR></TABLE>>]
+  p [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#4C6EF5"><TR><TD BGCOLOR="#EFF6FF"><U><B>produto : Produto</B></U></TD></TR></TABLE>>]
+  cf [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#4C6EF5"><TR><TD BGCOLOR="#EFF6FF"><U><B>conf : Configuração</B></U></TD></TR></TABLE>>]
+  vd [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#4C6EF5"><TR><TD BGCOLOR="#EFF6FF"><U><B>novaVenda : Venda</B></U></TD></TR></TABLE>>]
+  it [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#4C6EF5"><TR><TD BGCOLOR="#EFF6FF"><U><B>itens : ItemVenta</B></U><BR/><FONT POINT-SIZE="9"> DH-007 x1, R$ 249,00</FONT></TD></TR></TABLE>>]
+  m [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#4C6EF5"><TR><TD BGCOLOR="#EFF6FF"><U><B>mov : MovimentoStock</B></U></TD></TR></TABLE>>]
+  a -> v [label="1: confirmarVenta(carrinho, pago)", fontsize=9.5, fontcolor="#243447", color="#4C6EF5"];
+  v -> c [label="2: POST /api/sales", fontsize=9.5, fontcolor="#243447", color="#4C6EF5"];
+  c -> p [label="3: findMany(itens) / validarStock()", fontsize=9.5, fontcolor="#243447", color="#4C6EF5"];
+  c -> cf [label="4: findUnique(configuração)", fontsize=9.5, fontcolor="#243447", color="#4C6EF5"];
+  c -> vd [label="5: create(venda) [transação]", fontsize=9.5, fontcolor="#243447", color="#4C6EF5"];
+  vd -> it [label="6: create(itens)", fontsize=9.5, fontcolor="#243447", color="#4C6EF5"];
+  c -> m [label="7: create(VENTA, -quantidades)", fontsize=9.5, fontcolor="#243447", color="#4C6EF5"];
+  c -> v [label="8: 201 {DH-000009, total}", fontsize=9.5, fontcolor="#243447", color="#4C6EF5"];
+  v -> a [label="9: factura A4 + confirmação", fontsize=9.5, fontcolor="#243447", color="#4C6EF5"];
+}

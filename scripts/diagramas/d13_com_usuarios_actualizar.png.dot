@@ -1,0 +1,19 @@
+digraph CM3 {
+graph [fontname="DejaVu Sans", bgcolor="white", pad=0.35, nodesep=0.5, ranksep=0.9]
+node [fontname="DejaVu Sans"]
+edge [fontname="DejaVu Sans", color="#64748B", penwidth=1.25]
+  rankdir=TB;
+  nodesep=0.6; ranksep=0.9;
+  a [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#4C6EF5"><TR><TD BGCOLOR="#EFF6FF"><U><B>admin : Administrador</B></U></TD></TR></TABLE>>]
+  v [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#4C6EF5"><TR><TD BGCOLOR="#EFF6FF"><U><B>vista : VistaUsuários</B></U></TD></TR></TABLE>>]
+  c [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#4C6EF5"><TR><TD BGCOLOR="#EFF6FF"><U><B>control : ControladorUsuários</B></U></TD></TR></TABLE>>]
+  u [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#4C6EF5"><TR><TD BGCOLOR="#EFF6FF"><U><B>usuário : Usuario</B></U></TD></TR></TABLE>>]
+  l [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#4C6EF5"><TR><TD BGCOLOR="#EFF6FF"><U><B>log : LogAuditoría</B></U></TD></TR></TABLE>>]
+  a -> v [label="1: editarUsuário(papel, limiteDesconto)", fontsize=9.5, fontcolor="#243447", color="#4C6EF5"];
+  v -> c [label="2: PUT /api/users", fontsize=9.5, fontcolor="#243447", color="#4C6EF5"];
+  c -> u [label="3: findUnique(atual)", fontsize=9.5, fontcolor="#243447", color="#4C6EF5"];
+  c -> u [label="4: update(dados)", fontsize=9.5, fontcolor="#243447", color="#4C6EF5"];
+  c -> l [label="5: create(ROLE_CHANGE)", fontsize=9.5, fontcolor="#243447", color="#4C6EF5"];
+  c -> v [label="6: 200 usuário atualizado", fontsize=9.5, fontcolor="#243447", color="#4C6EF5"];
+  v -> a [label="7: confirmação", fontsize=9.5, fontcolor="#243447", color="#4C6EF5"];
+}

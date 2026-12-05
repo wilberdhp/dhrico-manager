@@ -1,0 +1,152 @@
+/* DHRICO SalesPro — Defensa de Tesis — global.css
+   Paleta inspirada en la bandera de Brasil (verde / amarillo / azul)
+   con una base blanca académica para máxima legibilidad en proyección. */
+
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+
+:root {
+  /* Paleta */
+  --bg:        #ffffff;
+  --bg-soft:   #f8fafc;
+  --bg-card:   #f1f5f9;
+  --primary:   #002776;   /* azul Brasil */
+  --primary-2: #0a3a91;
+  --green:     #009739;   /* verde Brasil */
+  --green-2:  #007a2e;
+  --accent:    #fedd00;   /* amarillo Brasil */
+  --accent-2: #d9b800;
+  --ink:       #0f172a;
+  --ink-2:     #334155;
+  --muted:     #64748b;
+  --line:      #e2e8f0;
+  --danger:    #dc2626;
+
+  /* Tipografía — tokens (no clases) */
+  --font-heading: 'Merriweather', Georgia, serif;
+  --font-body:    'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --font-num:     'Inter', sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+
+  --fs-display: 56px;
+  --fs-h1: 44px;
+  --fs-h2: 30px;
+  --fs-h3: 22px;
+  --fs-body: 17px;
+  --fs-small: 14px;
+  --fs-micro: 12px;
+
+  /* Radios y sombras */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --shadow-card: 0 4px 16px rgba(0, 39, 118, 0.08);
+  --shadow-soft: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); color: var(--ink); font-family: var(--font-body); }
+
+.slide {
+  width: 1280px;
+  height: 720px;
+  background: var(--bg);
+  color: var(--ink);
+  overflow: hidden;
+  position: relative;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+
+/* Marca de página discreta (esquina inferior derecha) */
+.page-mark {
+  position: absolute;
+  right: 28px;
+  bottom: 18px;
+  font-size: var(--fs-micro);
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+.deck-mark {
+  position: absolute;
+  left: 28px;
+  bottom: 18px;
+  font-size: var(--fs-micro);
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+/* Banda decorativa superior */
+.top-band {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 8px;
+  background: linear-gradient(90deg, var(--green) 0%, var(--accent) 50%, var(--primary) 100%);
+}
+
+/* Tarjetas */
+.card {
+  background: var(--bg-card);
+  border-radius: var(--r-md);
+  padding: 18px 22px;
+  box-shadow: var(--shadow-soft);
+}
+.card-accent {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--green);
+  border-radius: var(--r-md);
+  padding: 14px 18px;
+}
+
+/* Píldoras */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.pill-green { background: rgba(0,151,57,0.12); color: var(--green-2); }
+.pill-blue  { background: rgba(0,39,118,0.10); color: var(--primary); }
+.pill-amber { background: rgba(254,221,0,0.20); color: #8a6b00; }
+.pill-muted { background: var(--bg-card); color: var(--muted); }
+
+/* Iconos Material */
+.material-icons { vertical-align: middle; }
+
+/* Numeradores grandes */
+.big-num {
+  font-family: var(--font-num);
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1;
+}
+
+/* Línea separadora con punto */
+.bullet-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green);
+  display: inline-block;
+}
+
+/* Tabla simple */
+.kv {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-small);
+}
+.kv th, .kv td {
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.kv th { background: var(--bg-card); color: var(--primary); font-weight: 700; }
+.kv td.num { font-family: var(--font-num); font-weight: 600; text-align: right; }
+
+/* Notas del orador (ocultas en proyección) */
+aside[data-notes] { display: none; }

@@ -1,0 +1,47 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{ts,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        'br-green': '#009739',
+        'br-green-light': '#00b04f',
+        'br-green-dark': '#007a2e',
+        'br-yellow': '#FEDD00',
+        'br-yellow-light': '#ffe93f',
+        'br-yellow-dark': '#d9b800',
+        'br-blue': '#002776',
+        'br-blue-light': '#1a3a8a',
+        'br-blue-dark': '#001a4d',
+        // shadcn-like tokens
+        background: '#ffffff',
+        foreground: '#002776',
+        border: '#e2e8f0',
+        input: '#e2e8f0',
+        ring: '#009739',
+        muted: '#f1f5f9',
+        'muted-foreground': '#475569',
+        primary: '#009739',
+        'primary-foreground': '#ffffff',
+        secondary: '#002776',
+        'secondary-foreground': '#ffffff',
+        accent: '#FEDD00',
+        'accent-foreground': '#002776',
+        destructive: '#dc2626',
+        'destructive-foreground': '#ffffff',
+        card: '#ffffff',
+        'card-foreground': '#002776',
+        sidebar: '#002776',
+        'sidebar-foreground': '#ffffff',
+        'sidebar-primary': '#FEDD00',
+        'sidebar-primary-foreground': '#002776',
+      },
+      borderRadius: {
+        lg: '0.625rem',
+        md: 'calc(0.625rem - 2px)',
+        sm: 'calc(0.625rem - 4px)',
+      },
+    },
+  },
+  plugins: [],
+};

@@ -1,0 +1,19 @@
+digraph CM2 {
+graph [fontname="DejaVu Sans", bgcolor="white", pad=0.35, nodesep=0.5, ranksep=0.9]
+node [fontname="DejaVu Sans"]
+edge [fontname="DejaVu Sans", color="#64748B", penwidth=1.25]
+  rankdir=TB;
+  nodesep=0.6; ranksep=0.9;
+  a [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#4C6EF5"><TR><TD BGCOLOR="#EFF6FF"><U><B>usuário : Usuario</B></U></TD></TR></TABLE>>]
+  v [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#4C6EF5"><TR><TD BGCOLOR="#EFF6FF"><U><B>vista : VistaProdutos</B></U></TD></TR></TABLE>>]
+  c [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#4C6EF5"><TR><TD BGCOLOR="#EFF6FF"><U><B>control : ControladorProdutos</B></U></TD></TR></TABLE>>]
+  p [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#4C6EF5"><TR><TD BGCOLOR="#EFF6FF"><U><B>produto : Produto</B></U></TD></TR></TABLE>>]
+  ct [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#4C6EF5"><TR><TD BGCOLOR="#EFF6FF"><U><B>categoria : Categoria</B></U></TD></TR></TABLE>>]
+  a -> v [label="1: buscar(„fone“)", fontsize=9.5, fontcolor="#243447", color="#4C6EF5"];
+  v -> c [label="2: GET /api/products?search=fone", fontsize=9.5, fontcolor="#243447", color="#4C6EF5"];
+  c -> p [label="3: findMany(nome, sku, códigoBarras)", fontsize=9.5, fontcolor="#243447", color="#4C6EF5"];
+  c -> ct [label="3.1: include (categoria)", fontsize=9.5, fontcolor="#243447", color="#4C6EF5"];
+  p -> c [label="4: produtos[]", fontsize=9.5, fontcolor="#243447", color="#4C6EF5"];
+  c -> v [label="5: 200 (sem preço de custo)", fontsize=9.5, fontcolor="#243447", color="#4C6EF5"];
+  v -> a [label="6: tabela de produtos", fontsize=9.5, fontcolor="#243447", color="#4C6EF5"];
+}

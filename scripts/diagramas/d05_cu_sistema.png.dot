@@ -1,0 +1,41 @@
+digraph CUS {
+graph [fontname="DejaVu Sans", bgcolor="white", pad=0.35, nodesep=0.45, ranksep=1.0]
+node [fontname="DejaVu Sans"]
+edge [fontname="DejaVu Sans", color="#64748B", penwidth=1.25]
+  rankdir=LR;
+  nodesep=0.28; ranksep=1.15;
+  ven [shape=plaintext, image="/home/z/my-project/scripts/diagramas/actor.png", label="Vendedor", labelloc="b", imagepos="tc", fontsize=12, fontcolor="#243447"]
+  alm [shape=plaintext, image="/home/z/my-project/scripts/diagramas/actor.png", label="Almacenista", labelloc="b", imagepos="tc", fontsize=12, fontcolor="#243447"]
+  con [shape=plaintext, image="/home/z/my-project/scripts/diagramas/actor.png", label="Contador", labelloc="b", imagepos="tc", fontsize=12, fontcolor="#243447"]
+  adm [shape=plaintext, image="/home/z/my-project/scripts/diagramas/actor.png", label="Administrador", labelloc="b", imagepos="tc", fontsize=12, fontcolor="#243447"]
+  sad [shape=plaintext, image="/home/z/my-project/scripts/diagramas/actor.png", label="Super
+Administrador", labelloc="b", imagepos="tc", fontsize=12, fontcolor="#243447"]
+  u1 [shape=ellipse, style="filled", fillcolor="#EFF6FF", color="#4C6EF5", penwidth=1.5, label="Autenticarse en\nel sistema", fontcolor="#243447", fontsize=11]
+  u2 [shape=ellipse, style="filled", fillcolor="#EFF6FF", color="#4C6EF5", penwidth=1.5, label="Consultar panel de\nindicadores", fontcolor="#243447", fontsize=11]
+  u3 [shape=ellipse, style="filled", fillcolor="#EFF6FF", color="#4C6EF5", penwidth=1.5, label="Recibir notificaciones\nen tiempo real", fontcolor="#243447", fontsize=11]
+  u4 [shape=ellipse, style="filled", fillcolor="#EFF6FF", color="#4C6EF5", penwidth=1.5, label="Registrar venta (POS)", fontcolor="#243447", fontsize=11]
+  u5 [shape=ellipse, style="filled", fillcolor="#EFF6FF", color="#4C6EF5", penwidth=1.5, label="Verificar stock\ndisponible", fontcolor="#243447", fontsize=11]
+  u6 [shape=ellipse, style="filled", fillcolor="#EFF6FF", color="#4C6EF5", penwidth=1.5, label="Actualizar\ninventario", fontcolor="#243447", fontsize=11]
+  u7 [shape=ellipse, style="filled", fillcolor="#EFF6FF", color="#4C6EF5", penwidth=1.5, label="Generar factura A4", fontcolor="#243447", fontsize=11]
+  u8 [shape=ellipse, style="filled", fillcolor="#EFF6FF", color="#4C6EF5", penwidth=1.5, label="Consultar histórico\nde ventas", fontcolor="#243447", fontsize=11]
+  u9 [shape=ellipse, style="filled", fillcolor="#EFF6FF", color="#4C6EF5", penwidth=1.5, label="Imprimir factura desde\nel detalle", fontcolor="#243447", fontsize=11]
+  u10 [shape=ellipse, style="filled", fillcolor="#EFF6FF", color="#4C6EF5", penwidth=1.5, label="Anular venta", fontcolor="#243447", fontsize=11]
+  u11 [shape=ellipse, style="filled", fillcolor="#EFF6FF", color="#4C6EF5", penwidth=1.5, label="Gestionar productos", fontcolor="#243447", fontsize=11]
+  u12 [shape=ellipse, style="filled", fillcolor="#EFF6FF", color="#4C6EF5", penwidth=1.5, label="Gestionar categorías", fontcolor="#243447", fontsize=11]
+  u13 [shape=ellipse, style="filled", fillcolor="#EFF6FF", color="#4C6EF5", penwidth=1.5, label="Registrar movimiento\nde stock", fontcolor="#243447", fontsize=11]
+  u14 [shape=ellipse, style="filled", fillcolor="#EFF6FF", color="#4C6EF5", penwidth=1.5, label="Gestionar clientes", fontcolor="#243447", fontsize=11]
+  u15 [shape=ellipse, style="filled", fillcolor="#EFF6FF", color="#4C6EF5", penwidth=1.5, label="Gestionar usuarios", fontcolor="#243447", fontsize=11]
+  u16 [shape=ellipse, style="filled", fillcolor="#EFF6FF", color="#4C6EF5", penwidth=1.5, label="Gestionar configuración", fontcolor="#243447", fontsize=11]
+  u17 [shape=ellipse, style="filled", fillcolor="#EFF6FF", color="#4C6EF5", penwidth=1.5, label="Consultar auditoría", fontcolor="#243447", fontsize=11]
+  ven -> u1; ven -> u2; ven -> u3; ven -> u4; ven -> u8; ven -> u14;
+  alm -> u1; alm -> u2; alm -> u3; alm -> u11; alm -> u12; alm -> u13;
+  con -> u1; con -> u2; con -> u3; con -> u8;
+  adm -> u1; adm -> u2; adm -> u3; adm -> u4; adm -> u8; adm -> u10; adm -> u11; adm -> u12; adm -> u13; adm -> u14; adm -> u15; adm -> u16; adm -> u17;
+  sad -> adm [arrowhead="empty", penwidth=1.4, color="#243447", constraint=false];
+  u4 -> u5 [style=dashed, arrowhead="vee", label="«include»", fontsize=9, fontcolor="#64748B"];
+  u4 -> u6 [style=dashed, arrowhead="vee", label="«include»", fontsize=9, fontcolor="#64748B"];
+  u4 -> u7 [style=dashed, arrowhead="vee", label="«include»", fontsize=9, fontcolor="#64748B"];
+  u10 -> u6 [style=dashed, arrowhead="vee", label="«include»", fontsize=9, fontcolor="#64748B", constraint=false];
+  u9 -> u8 [style=dashed, arrowhead="vee", label="«extend»", fontsize=9, fontcolor="#64748B", dir=back, constraint=false];
+  u4 -> u17 [style=dashed, arrowhead="vee", label="«include»", fontsize=9, fontcolor="#64748B", constraint=false];
+}
