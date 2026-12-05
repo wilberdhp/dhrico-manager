@@ -5,6 +5,15 @@ set -e
 cd /home/z/my-project
 PGBIN="node_modules/@embedded-postgres/linux-x64/native/bin"
 PGDATA="db/pgdata"
+LIBDIR="$(cd "$(dirname "$PGBIN")/lib" && pwd)"
+# Los binarios embebidos enlazan ICU 60 incluida en el paquete; asegurar que el
+# cargador la encuentre aunque el sistema tenga otra versión de ICU instalada.
+export LD_LIBRARY_PATH="$LIBDIR:${LD_LIBRARY_PATH:-}"
+# El paquete trae libicu*.so.60.2 pero no los symlinks del SONAME (libicu*.so.60)
+# que el binario busca; crearlos si faltan.
+for f in libicudata libicui18n libicuuc; do
+  [ -e "$LIBDIR/$f.so.60" ] || ln -s "$f.so.60.2" "$LIBDIR/$f.so.60"
+done
 
 mkdir -p db
 if [ ! -f "$PGDATA/PG_VERSION" ]; then

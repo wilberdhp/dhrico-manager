@@ -1,4 +1,5 @@
 /* CLI del seed masivo: npm run db:seed-massive (requiere PostgreSQL embebido corriendo) */
+import './_env'
 import { PrismaClient } from '@prisma/client'
 import { seedMassive } from '../src/lib/massive-seed'
 

@@ -106,26 +106,27 @@ export async function seedMassive(db: PrismaClient, log: (m: string) => void = (
   log(`usuarios: ${users.length}`)
 
   // ── Categorías (árbol) ──────────────────────────────────────────────────────
-  const existingCats = await db.category.count()
-  if (existingCats < MASSIVE_SIZES.categories) {
-    const cats = CATEGORY_NAMES.map((n, i) => ({
-      id: randomUUID(),
-      name: n,
-      slug: n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-'),
-      description: `Categoría de ${n.toLowerCase()} del catálogo DHRICO`,
-      parentId: null,
-    }))
-    for (const c of chunk(cats, 10)) await db.category.createMany({ data: c, skipDuplicates: true })
-    // Subcategorías: 3 por cada una de las primeras 10
-    const subs = cats.slice(0, 10).flatMap((c) =>
-      ['Línea A', 'Línea B', 'Línea C'].map((l) => ({
-        id: randomUUID(),
-        name: `${c.name} ${l}`,
-        slug: `${c.slug}-${l.toLowerCase().replace(' ', '-')}`,
-        parentId: c.id,
-      }))
-    )
-    for (const c of chunk(subs, 10)) await db.category.createMany({ data: c, skipDuplicates: true })
+  // Idempotente por slug (insert-or-get): si la categoría ya existe en la BD se
+  // REUTILIZA su ID real; así las subcategorías nunca apuntan a IDs generados en
+  // memoria que no fueron insertados (P2003 Category_parentId_fkey cuando una
+  // corrida previa o el seed demo ya crearon categorías con el mismo slug).
+  const catSlug = (n: string) =>
+    n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-')
+  // Insert-or-get: reutiliza la categoría existente por slug o por nombre (cubre
+  // slugs de versiones anteriores del seed, p.ej. "smartphones-línea-a")
+  const upsertCat = async (name: string, parentId?: string) => {
+    const slug = catSlug(name)
+    const existing = await db.category.findFirst({ where: { OR: [{ slug }, { name }] } })
+    if (existing) return existing
+    return db.category.create({ data: { name, slug, ...(parentId ? { parentId } : {}) } })
+  }
+  const cats: { id: string; name: string; slug: string }[] = []
+  for (const group of chunk(CATEGORY_NAMES, 10)) cats.push(...await Promise.all(group.map((n) => upsertCat(n))))
+  // Subcategorías: 3 por cada una de las primeras 10 (parentId = ID real de la BD)
+  for (const group of chunk(cats.slice(0, 10), 10)) {
+    await Promise.all(group.flatMap((c) =>
+      ['Línea A', 'Línea B', 'Línea C'].map((l) => upsertCat(`${c.name} ${l}`, c.id))
+    ))
   }
   const categories = await db.category.findMany({ select: { id: true } })
   log(`categorías: ${categories.length}`)
